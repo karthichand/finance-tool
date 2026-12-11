@@ -94,19 +94,18 @@ document.getElementById("evidenceList").innerHTML=company().evidence.length?comp
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab,.section").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")});
 function parsePastedSymbols(raw){
   const ignored=new Set(["SYMBOL","SYMBOLS","SCRIP","SCRIP CODE","COMPANY","COMPANY NAME","NAME","NSE","BSE","EXCHANGE","CODE","STOCK","TICKER"]);
-  // Accept plain lists, comma/tab-separated data, Markdown tables and copied spreadsheet cells.
-  return raw.split(/[\\r\\n,;\\t|]+/).flatMap(cell=>{
-    let v=cell.trim().replace(/^["'`]+|["'`]+$/g,"").trim();
-    v=v.replace(/^\\s*(?:[-*•]+\\s*)?(?:\\d+[.)\\-:]\\s*)?/,"").trim();
-    v=v.replace(/\\s+(NSE|BSE)$/i,"").trim();
+  return raw.split(/[\r\n,;\t|]+/).flatMap(cell=>{
+    let v=cell.trim().replace(/^["'\`]+|["'\`]+$/g,"").trim();
+    v=v.replace(/^\s*(?:[-*•]+\s*)?(?:\d+[.)\-:]\s*)?/,"").trim();
+    v=v.replace(/\s+(NSE|BSE)$/i,"").trim();
     if(!v || /^[-:]+$/.test(v))return [];
     const upper=v.toUpperCase();
-    if(ignored.has(upper) || /^(SYMBOL|SCRIP|COMPANY)\\s*NAME$/.test(upper))return [];
+    if(ignored.has(upper) || /^(SYMBOL|SCRIP|COMPANY)\s*NAME$/.test(upper))return [];
     if(upper.endsWith(".NS"))v="NSE:"+v.slice(0,-3);
     else if(upper.endsWith(".BO"))v="BSE:"+v.slice(0,-3);
-    else if(!/^(NSE|BSE):/i.test(v))v=v.replace(/\\s+/g,"");
+    else if(!/^(NSE|BSE):/i.test(v))v=v.replace(/\s+/g,"");
     const id=norm(v);
-    return id && /^[A-Z0-9&._-]+:[A-Z0-9&._-]+$/.test(id)?[id]:[];
+    return id && /^(NSE|BSE):[A-Z0-9&._-]+$/i.test(id)?[id]:[];
   });
 }
 document.getElementById("addSymbols").addEventListener("click",()=>{
