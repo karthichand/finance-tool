@@ -92,7 +92,44 @@ function renderSources(){let s=sym(),n=s.replace(/&/g,"");document.getElementByI
 document.getElementById("evidenceList").innerHTML=company().evidence.length?company().evidence.map((e,i)=>'<div class="panel"><b>'+esc(e.item)+'</b> · <span class="tag">'+esc(e.status)+'</span><div class="hint">'+esc(e.date||"No date")+' · '+esc(e.url)+'</div><div>'+esc(e.notes)+'</div><button data-del="'+i+'">Delete</button></div>').join(""):"<p class='hint'>No evidence recorded for this company.</p>";
 }
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab,.section").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")});
-function parsePastedSymbols(raw){const ignored=new Set(["SYMBOL","SYMBOLS","SCRIP","SCRIP CODE","COMPANY","COMPANY NAME","NAME","NSE","BSE","EXCHANGE","CODE","STOCK","TICKER"]);return raw.split(/[\\r\\n,;\\t]+/).flatMap(line=>{let v=line.trim().replace(/^["']|["']$/g,"").replace(/^\\s*\\d+[.)\\-:]\\s*/,"").trim();if(!v)return[];if(v.includes("|"))v=v.split("|")[0].trim();if(v.includes("\\t"))v=v.split("\\t")[0].trim();v=v.replace(/\\s+(NSE|BSE)$/i,"").trim();let upper=v.toUpperCase();if(ignored.has(upper))return[];if(upper.endsWith(".NS"))v="NSE:"+v.slice(0,-3);else if(upper.endsWith(".BO"))v="BSE:"+v.slice(0,-3);else if(!/^(NSE|BSE):/i.test(v))v=v.replace(/\\s+/g,"");let id=norm(v);return id?[id]:[]})}\ndocument.getElementById("addSymbols").onclick=()=>{const box=document.getElementById("symbols"),status=document.getElementById("pasteStatus");const a=[...new Set(parsePastedSymbols(box.value))];if(!a.length){status.textContent="No symbols detected. Paste ticker symbols such as SUBROS, LT or NSE:RVNL, then try again.";return}const before=db.symbols.length;db.symbols=[...new Set([...db.symbols,...a])];a.forEach(id=>db.companies[id]??=blank());if(!selected&&db.symbols.length)selected=db.symbols[0];const added=db.symbols.length-before;try{localStorage.setItem("v4_equity_db",JSON.stringify(db));box.value="";status.textContent=a.length+" valid symbol(s) processed; "+added+" new symbol(s) added. Watchlist now has "+db.symbols.length+".";render()}catch(e){status.textContent="Browser storage error: "+e.message+". Export a backup or remove some entries and retry."}};
+function parsePastedSymbols(raw){
+  const ignored=new Set(["SYMBOL","SYMBOLS","SCRIP","SCRIP CODE","COMPANY","COMPANY NAME","NAME","NSE","BSE","EXCHANGE","CODE","STOCK","TICKER"]);
+  return raw.split(/[\r\n,;\t]+/).flatMap(line=>{
+    let v=line.trim().replace(/^["']|["']$/g,"").replace(/^\s*\d+[.)\-:]\s*/,"").trim();
+    if(!v)return [];
+    if(v.includes("|"))v=v.split("|")[0].trim();
+    v=v.replace(/\s+(NSE|BSE)$/i,"").trim();
+    const upper=v.toUpperCase();
+    if(ignored.has(upper))return [];
+    if(upper.endsWith(".NS"))v="NSE:"+v.slice(0,-3);
+    else if(upper.endsWith(".BO"))v="BSE:"+v.slice(0,-3);
+    else if(!/^(NSE|BSE):/i.test(v))v=v.replace(/\s+/g,"");
+    const id=norm(v);
+    return id?[id]:[];
+  });
+}
+document.getElementById("addSymbols").addEventListener("click",()=>{
+  const box=document.getElementById("symbols");
+  const status=document.getElementById("pasteStatus");
+  try{
+    const a=[...new Set(parsePastedSymbols(box.value))];
+    if(!a.length){
+      status.textContent="No symbols detected. Paste ticker symbols such as SUBROS, LT or NSE:RVNL, then try again.";
+      return;
+    }
+    const before=db.symbols.length;
+    db.symbols=[...new Set([...db.symbols,...a])];
+    a.forEach(id=>{if(!db.companies[id])db.companies[id]=blank();});
+    if(!selected&&db.symbols.length)selected=db.symbols[0];
+    localStorage.setItem("v4_equity_db",JSON.stringify(db));
+    const added=db.symbols.length-before;
+    box.value="";
+    render();
+    status.textContent=a.length+" valid symbol(s) processed; "+added+" new symbol(s) added. Watchlist now has "+db.symbols.length+".";
+  }catch(e){
+    status.textContent="Import failed: "+(e&&e.message?e.message:String(e));
+  }
+});
 document.getElementById("loadDefaults").onclick=()=>{db.symbols=[...new Set([...db.symbols,...DEFAULTS.map(x=>x.includes(":")?x:"NSE:"+x)])];DEFAULTS.forEach(x=>{let id=x.includes(":")?x:"NSE:"+x;db.companies[id]??=blank()});selected="NSE:SUBROS";save()};
 document.getElementById("saveInputs").onclick=()=>{document.querySelectorAll("#inputs [data-k]").forEach(el=>company().inputs[el.dataset.k]=el.value);save()};
 document.getElementById("clearInputs").onclick=()=>{company().inputs={};save()};
