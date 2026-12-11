@@ -17,7 +17,7 @@
 <div class="metrics">
 <div class="stat"><b id="nStocks">5</b><span>Watchlist companies</span></div><div class="stat"><b id="avgScore">—</b><span>Average available score</span></div><div class="stat"><b id="verified">0%</b><span>Evidence coverage</span></div><div class="stat"><b id="lastRefresh">Not refreshed</b><span>Dashboard check</span></div>
 </div>
-<section class="panel"><h2>Watchlist</h2><div class="hint">Paste one symbol per line. Prefix with NSE: or BSE: if needed. Plain symbols default to NSE; numeric codes default to BSE.</div><div class="two" style="margin-top:10px"><textarea id="symbols" spellcheck="false" autocomplete="off" autocapitalize="characters" placeholder="Paste your NSE/BSE symbols here — one per line, or comma / tab separated.&#10;&#10;SUBROS&#10;LT&#10;RVNL&#10;PRAJ&#10;HEG"></textarea><div><button class="primary" id="addSymbols" type="button">Add pasted symbols</button><p class="hint">Accepts new lines, commas, semicolons, tabs, NSE: / BSE: prefixes and .NS / .BO suffixes. Duplicates are removed.</p><div id="pasteStatus" class="hint" role="status" aria-live="polite">Paste into the large box, then select Add pasted symbols.</div><button id="loadDefaults" type="button">Load V4 starter list</button></div></div><div class="watch" id="watchlist" style="margin-top:14px"></div></section>
+<section class="panel"><h2>Watchlist</h2><div class="hint">Paste one symbol per line. Prefix with NSE: or BSE: if needed. Plain symbols default to NSE; numeric codes default to BSE.</div><div class="two" style="margin-top:10px"><textarea id="symbols" spellcheck="false" autocomplete="off" autocapitalize="characters" placeholder="Paste your NSE/BSE symbols here — one per line, or comma / tab separated.&#10;&#10;SUBROS&#10;LT&#10;RVNL&#10;PRAJ&#10;HEG"></textarea><div><button class="primary" id="addSymbols" type="button" onclick="handleAddSymbols()">Add pasted symbols</button><p class="hint">Accepts new lines, commas, semicolons, tabs, NSE: / BSE: prefixes and .NS / .BO suffixes. Duplicates are removed.</p><div id="pasteStatus" class="hint" role="status" aria-live="polite">Importer starting…</div><button id="loadDefaults" type="button">Load V4 starter list</button></div></div><div class="watch" id="watchlist" style="margin-top:14px"></div></section>
 <section class="panel"><h2>Live market data (optional Worker)</h2><p class="hint">Deploy the Cloudflare Worker in /worker, then connect its URL. This retrieves six months of daily price and volume data from an unofficial third-party feed.</p><div class="toolbar"><input id="workerUrl" placeholder="https://your-worker.your-subdomain.workers.dev" style="max-width:440px"><button class="primary" id="connectWorker">Save Worker URL</button><button id="fetchQuotes">Fetch watchlist quotes</button><span id="quoteStatus" class="hint"></span></div><div class="tablewrap"><table><thead><tr><th>Symbol</th><th>Latest price</th><th>1D %</th><th>Approx. 3M %</th><th>Latest volume</th><th>20D / 6M volume</th><th>Provider</th></tr></thead><tbody id="quoteRows"><tr><td colspan="7">Connect a Worker to retrieve quotes.</td></tr></tbody></table></div></section>
 <div class="tabs"><button class="tab active" data-tab="overview">Overview</button><button class="tab" data-tab="financials">8-quarter financials</button><button class="tab" data-tab="fundamentals">Fundamentals & scoring</button><button class="tab" data-tab="sources">Sources & evidence</button></div>
 <section id="overview" class="section active">
@@ -108,10 +108,11 @@ function parsePastedSymbols(raw){
     return id && /^(NSE|BSE):[A-Z0-9&._-]+$/i.test(id)?[id]:[];
   });
 }
-document.getElementById("addSymbols").addEventListener("click",()=>{
+function handleAddSymbols(){
   const box=document.getElementById("symbols");
   const status=document.getElementById("pasteStatus");
   try{
+    if(!box || !status) throw new Error("Watchlist input or status element is missing.");
     const a=[...new Set(parsePastedSymbols(box.value))];
     if(!a.length){
       status.textContent="No symbols detected. Paste ticker symbols such as SUBROS, LT or NSE:RVNL, then try again.";
@@ -121,15 +122,16 @@ document.getElementById("addSymbols").addEventListener("click",()=>{
     db.symbols=[...new Set([...db.symbols,...a])];
     a.forEach(id=>{if(!db.companies[id])db.companies[id]=blank();});
     if(!selected&&db.symbols.length)selected=db.symbols[0];
-    localStorage.setItem("v4_equity_db",JSON.stringify(db));
+    try{localStorage.setItem("v4_equity_db",JSON.stringify(db));}catch(storageError){}
     const added=db.symbols.length-before;
     box.value="";
     render();
     status.textContent=a.length+" valid symbol(s) processed; "+added+" new symbol(s) added. Watchlist now has "+db.symbols.length+".";
   }catch(e){
-    status.textContent="Import failed: "+(e&&e.message?e.message:String(e));
+    if(status) status.textContent="Import failed: "+(e&&e.message?e.message:String(e));
   }
-});
+}
+document.getElementById("addSymbols").onclick=handleAddSymbols;
 document.getElementById("loadDefaults").onclick=()=>{db.symbols=[...new Set([...db.symbols,...DEFAULTS.map(x=>x.includes(":")?x:"NSE:"+x)])];DEFAULTS.forEach(x=>{let id=x.includes(":")?x:"NSE:"+x;db.companies[id]??=blank()});selected="NSE:SUBROS";save()};
 document.getElementById("saveInputs").onclick=()=>{document.querySelectorAll("#inputs [data-k]").forEach(el=>company().inputs[el.dataset.k]=el.value);save()};
 document.getElementById("clearInputs").onclick=()=>{company().inputs={};save()};
@@ -147,5 +149,5 @@ document.getElementById("backup").onclick=()=>download("v4-research-backup.json"
 document.getElementById("restore").onclick=()=>{let i=document.createElement("input");i.type="file";i.accept=".json";i.onchange=()=>{let f=i.files[0],r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.symbols)||!d.companies)throw 0;db=d;selected=db.symbols[0]||null;save()}catch{alert("Invalid V4 backup file")}};r.readAsText(f)};i.click()};
 document.getElementById("reset").onclick=()=>{if(confirm("Delete all V4 data stored in this browser?")){localStorage.removeItem("v4_equity_db");db={symbols:DEFAULTS.map(x=>"NSE:"+x),companies:{}};selected="NSE:SUBROS";save()}};
 function download(name,data,type){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
-db.symbols=db.symbols.map(x=>x.includes(":")?x:"NSE:"+x);db.symbols=[...new Set(db.symbols)];db.symbols.forEach(id=>db.companies[id]??=blank());selected=db.symbols.includes(selected)?selected:db.symbols[0];render();
+db.symbols=db.symbols.map(x=>x.includes(":")?x:"NSE:"+x);db.symbols=[...new Set(db.symbols)];db.symbols.forEach(id=>db.companies[id]??=blank());selected=db.symbols.includes(selected)?selected:db.symbols[0];render();document.getElementById("pasteStatus").textContent="Importer ready. Paste symbols and click Add pasted symbols.";window.addEventListener("error",e=>{const s=document.getElementById("pasteStatus");if(s)s.textContent="Page error: "+(e.message||"JavaScript initialization error");});
 </script></body></html>
