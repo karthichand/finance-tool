@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>V4 Indian Equity Research</title><link rel="stylesheet" href="styles.css?v=6.0.0"><script src="app.js?v=6.0.0" defer></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>V6 Indian Equity Research</title><link rel="stylesheet" href="styles.css?v=6.1.0"><script src="app.js?v=6.1.0" defer></script></head>
 <body>
 <header><div class="brand"><b>V6</b><div><h1>Indian Equity Research</h1><p>Yahoo-first Indian equity research · Multi-source verification</p></div></div><div class="head-actions"><span>V6.0</span><button id="backupBtn">Backup</button><button id="restoreBtn">Restore</button></div></header>
 <main>
@@ -7,7 +7,7 @@
 <section class="panel">
  <div class="section-head"><div><h2>Market data connection</h2><p>Yahoo Finance public daily chart data. No API key or paid subscription required.</p></div><span id="connectionState" class="tag">Yahoo Finance</span></div>
  <div class="row"><a href="https://finance.yahoo.com/" target="_blank" rel="noopener">Yahoo Finance ↗</a><a href="https://www.screener.in/" target="_blank" rel="noopener">Screener ↗</a><a href="https://www.nseindia.com/" target="_blank" rel="noopener">NSE India ↗</a><a href="https://www.bseindia.com/" target="_blank" rel="noopener">BSE India ↗</a></div>
- <div class="row"><button id="refreshOneBtn" class="primary">Refresh selected share</button><button id="refreshAllBtn">Refresh watchlist</button><span id="marketStatus" role="status">Ready — refresh is manual.</span></div><p class="fine">Yahoo prices are delayed / end-of-day where applicable. Some Yahoo endpoints may be blocked by browser CORS or rate limits. If Yahoo lacks a fundamental field, use the secondary-source links and record the source/date under Filings & strategy.</p>
+ <div class="row"><button id="refreshOneBtn" class="primary">Refresh selected share</button><button id="refreshAllBtn">Refresh watchlist</button><span id="marketStatus" role="status">Ready — refresh is manual.</span></div><p class="fine">Yahoo prices are delayed / end-of-day where applicable. The app routes Yahoo chart requests through a CORS relay first because Yahoo blocks direct browser access; it then tries a direct Yahoo connection. The relay is a third-party service and may occasionally be unavailable or rate-limited. If Yahoo lacks a fundamental field, use the secondary-source links and record the source/date under Filings & strategy.</p>
 </section>
 <section class="kpis"><div><span>Watchlist</span><b id="kpiCount">0</b><small>Symbols</small></div><div><span>Average score</span><b id="kpiAverage">—</b><small>Available scores</small></div><div><span>Factor coverage</span><b id="kpiCoverage">0%</b><small>Weighted completeness</small></div><div><span>Last refresh</span><b id="kpiRefresh">—</b><small>EOD timestamp</small></div></section>
 <div class="layout">
