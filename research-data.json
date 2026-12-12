@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T18:46:18.916908+00:00",
+  "generatedAt": "2026-12-12T18:50:59.403670+00:00",
   "provider": "Yahoo Finance unofficial secondary feed",
   "marketBenchmark": "NIFTYBEES.NS",
   "market": {
@@ -9,160 +9,6 @@
   },
   "symbolCount": 82,
   "companies": {
-    "NSE:RVNL": {
-      "inputs": {
-        "revenueGrowth": -8.237783477585303,
-        "profitGrowth": 8.324286768856659,
-        "marginChange": 1.2559483517715018,
-        "risingShare": 50.0,
-        "pe": 42.46032,
-        "roe": 9.349,
-        "de": 0.42646999999999996,
-        "stockReturn": -9.759036144578314,
-        "vol20": 6526934.8,
-        "vol6m": 5531408.047619048,
-        "marketReturn": 9.594521323205175,
-        "sectorReturn": 2.525143624071613
-      },
-      "quarters": [
-        {
-          "q": "2026-09-30",
-          "revenue": 4700.96,
-          "pat": 249.46,
-          "margin": 5.393579183826282,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-06-30",
-          "revenue": 4321.23,
-          "pat": 159.36,
-          "margin": 4.031259618210556,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-03-31",
-          "revenue": 6695.91,
-          "pat": 187.07,
-          "margin": 3.8656433554214433,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-12-31",
-          "revenue": 4684.46,
-          "pat": 322.83,
-          "margin": 4.521759178219047,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-09-30",
-          "revenue": 5122.98,
-          "pat": 230.29,
-          "margin": 4.13763083205478,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        }
-      ],
-      "market": {
-        "stockReturn": -9.759036144578314,
-        "vol20": 6526934.8,
-        "vol6m": 5531408.047619048,
-        "price": 187.25,
-        "change1d": -0.5047805332873856,
-        "marketTime": "2026-12-11T00:00:00+05:30"
-      },
-      "sector": "Industrials",
-      "companyName": "RAIL VIKAS NIGAM LIMITED",
-      "currency": "INR",
-      "source": "Yahoo Finance (unofficial secondary feed)",
-      "sourceUrl": "https://finance.yahoo.com/quote/RVNL.NS/",
-      "asOf": "2026-12-12T18:46:02.264560+00:00",
-      "errors": []
-    },
-    "NSE:LT": {
-      "inputs": {
-        "revenueGrowth": 23.667204154844335,
-        "profitGrowth": 43.81605610985324,
-        "marginChange": -0.9235312045659114,
-        "risingShare": 50.0,
-        "pe": 32.071327,
-        "roe": 17.875,
-        "de": 1.05287,
-        "stockReturn": 5.5092343570522395,
-        "vol20": 1583929.4,
-        "vol6m": 1852074.9126984128,
-        "marketReturn": 9.594521323205175,
-        "sectorReturn": 2.525143624071613
-      },
-      "quarters": [
-        {
-          "q": "2026-09-30",
-          "revenue": 78749.94,
-          "pat": 5202.1,
-          "margin": 7.374913555489693,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-06-30",
-          "revenue": 67941.74,
-          "pat": 4122.85,
-          "margin": 7.483176026990184,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-03-31",
-          "revenue": 82762.16,
-          "pat": 5325.6,
-          "margin": 8.99240667474121,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-12-31",
-          "revenue": 71449.7,
-          "pat": 3215.11,
-          "margin": 8.880471156631868,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-06-30",
-          "revenue": 63678.92,
-          "pat": 3617.19,
-          "margin": 8.298444760055604,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-03-31",
-          "revenue": null,
-          "pat": null,
-          "margin": null,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        }
-      ],
-      "market": {
-        "stockReturn": 5.5092343570522395,
-        "vol20": 1583929.4,
-        "vol6m": 1852074.9126984128,
-        "price": 4163.5,
-        "change1d": 1.227814247507908,
-        "marketTime": "2026-12-11T00:00:00+05:30"
-      },
-      "sector": "Industrials",
-      "companyName": "LARSEN & TOUBRO LTD.",
-      "currency": "INR",
-      "source": "Yahoo Finance (unofficial secondary feed)",
-      "sourceUrl": "https://finance.yahoo.com/quote/LT.NS/",
-      "asOf": "2026-12-12T18:46:02.285688+00:00",
-      "errors": []
-    },
     "NSE:SUBROS": {
       "inputs": {
         "revenueGrowth": 36.264960276417035,
@@ -249,21 +95,161 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/SUBROS.NS/",
-      "asOf": "2026-12-12T18:46:02.329513+00:00",
+      "asOf": "2026-12-12T18:50:31.829475+00:00",
       "errors": []
     },
-    "NSE:ACLGATI": {
+    "NSE:RVNL": {
       "inputs": {
-        "marketReturn": 9.594521323205175
+        "revenueGrowth": -8.237783477585303,
+        "profitGrowth": 8.324286768856659,
+        "marginChange": 1.2559483517715018,
+        "risingShare": 50.0,
+        "pe": 42.46032,
+        "roe": 9.349,
+        "de": 0.42646999999999996,
+        "stockReturn": -9.759036144578314,
+        "vol20": 6526934.8,
+        "vol6m": 5531408.047619048,
+        "marketReturn": 9.594521323205175,
+        "sectorReturn": 2.525143624071613
       },
-      "quarters": [],
-      "market": {},
-      "sector": "",
-      "companyName": "ACLGATI",
+      "quarters": [
+        {
+          "q": "2026-09-30",
+          "revenue": 4700.96,
+          "pat": 249.46,
+          "margin": 5.393579183826282,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-06-30",
+          "revenue": 4321.23,
+          "pat": 159.36,
+          "margin": 4.031259618210556,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-03-31",
+          "revenue": 6695.91,
+          "pat": 187.07,
+          "margin": 3.8656433554214433,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-12-31",
+          "revenue": 4684.46,
+          "pat": 322.83,
+          "margin": 4.521759178219047,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-09-30",
+          "revenue": 5122.98,
+          "pat": 230.29,
+          "margin": 4.13763083205478,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        }
+      ],
+      "market": {
+        "stockReturn": -9.759036144578314,
+        "vol20": 6526934.8,
+        "vol6m": 5531408.047619048,
+        "price": 187.25,
+        "change1d": -0.5047805332873856,
+        "marketTime": "2026-12-11T00:00:00+05:30"
+      },
+      "sector": "Industrials",
+      "companyName": "RAIL VIKAS NIGAM LIMITED",
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
-      "sourceUrl": "https://finance.yahoo.com/quote/ACLGATI.NS/",
-      "asOf": "2026-12-12T18:46:02.949509+00:00",
+      "sourceUrl": "https://finance.yahoo.com/quote/RVNL.NS/",
+      "asOf": "2026-12-12T18:50:31.857202+00:00",
+      "errors": []
+    },
+    "NSE:LT": {
+      "inputs": {
+        "revenueGrowth": 23.667204154844335,
+        "profitGrowth": 43.81605610985324,
+        "marginChange": -0.9235312045659114,
+        "risingShare": 50.0,
+        "pe": 32.071327,
+        "roe": 17.875,
+        "de": 1.05287,
+        "stockReturn": 5.5092343570522395,
+        "vol20": 1583929.4,
+        "vol6m": 1852074.9126984128,
+        "marketReturn": 9.594521323205175,
+        "sectorReturn": 2.525143624071613
+      },
+      "quarters": [
+        {
+          "q": "2026-09-30",
+          "revenue": 78749.94,
+          "pat": 5202.1,
+          "margin": 7.374913555489693,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-06-30",
+          "revenue": 67941.74,
+          "pat": 4122.85,
+          "margin": 7.483176026990184,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-03-31",
+          "revenue": 82762.16,
+          "pat": 5325.6,
+          "margin": 8.99240667474121,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-12-31",
+          "revenue": 71449.7,
+          "pat": 3215.11,
+          "margin": 8.880471156631868,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-06-30",
+          "revenue": 63678.92,
+          "pat": 3617.19,
+          "margin": 8.298444760055604,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-03-31",
+          "revenue": null,
+          "pat": null,
+          "margin": null,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        }
+      ],
+      "market": {
+        "stockReturn": 5.5092343570522395,
+        "vol20": 1583929.4,
+        "vol6m": 1852074.9126984128,
+        "price": 4163.5,
+        "change1d": 1.227814247507908,
+        "marketTime": "2026-12-11T00:00:00+05:30"
+      },
+      "sector": "Industrials",
+      "companyName": "LARSEN & TOUBRO LTD.",
+      "currency": "INR",
+      "source": "Yahoo Finance (unofficial secondary feed)",
+      "sourceUrl": "https://finance.yahoo.com/quote/LT.NS/",
+      "asOf": "2026-12-12T18:50:31.956954+00:00",
       "errors": []
     },
     "NSE:HEG": {
@@ -351,7 +337,21 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/HEG.NS/",
-      "asOf": "2026-12-12T18:46:02.964075+00:00",
+      "asOf": "2026-12-12T18:50:32.924916+00:00",
+      "errors": []
+    },
+    "NSE:ACLGATI": {
+      "inputs": {
+        "marketReturn": 9.594521323205175
+      },
+      "quarters": [],
+      "market": {},
+      "sector": "",
+      "companyName": "ACLGATI",
+      "currency": "INR",
+      "source": "Yahoo Finance (unofficial secondary feed)",
+      "sourceUrl": "https://finance.yahoo.com/quote/ACLGATI.NS/",
+      "asOf": "2026-12-12T18:50:33.302358+00:00",
       "errors": []
     },
     "NSE:PRAJ": {
@@ -365,168 +365,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/PRAJ.NS/",
-      "asOf": "2026-12-12T18:46:03.037792+00:00",
-      "errors": []
-    },
-    "NSE:ADANIPORTS": {
-      "inputs": {
-        "revenueGrowth": 24.262831821558727,
-        "profitGrowth": 9.272640055029434,
-        "marginChange": -1.5482343932113594,
-        "risingShare": 75.0,
-        "pe": 31.251669,
-        "roe": 15.634999999999998,
-        "de": 0.62663,
-        "stockReturn": 9.508770502101616,
-        "vol20": 2747883.7,
-        "vol6m": 2518264.8571428573,
-        "marketReturn": 9.594521323205175,
-        "sectorReturn": 2.525143624071613
-      },
-      "quarters": [
-        {
-          "q": "2026-09-30",
-          "revenue": 11340.4,
-          "pat": 3621.94,
-          "margin": 44.91631688476597,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-06-30",
-          "revenue": 10820.8,
-          "pat": 3620.4,
-          "margin": 44.6300643205678,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-03-31",
-          "revenue": 10737.58,
-          "pat": 3328.96,
-          "margin": 41.02544521204965,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-12-31",
-          "revenue": 9704.59,
-          "pat": 3053.61,
-          "margin": 45.35709391123169,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-06-30",
-          "revenue": 9126.14,
-          "pat": 3314.59,
-          "margin": 46.46455127797733,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-03-31",
-          "revenue": null,
-          "pat": null,
-          "margin": null,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        }
-      ],
-      "market": {
-        "stockReturn": 9.508770502101616,
-        "vol20": 2747883.7,
-        "vol6m": 2518264.8571428573,
-        "price": 1872.5999755859375,
-        "change1d": -0.5417502112630701,
-        "marketTime": "2026-12-11T00:00:00+05:30"
-      },
-      "sector": "Industrials",
-      "companyName": "ADANI PORT & SEZ LTD",
-      "currency": "INR",
-      "source": "Yahoo Finance (unofficial secondary feed)",
-      "sourceUrl": "https://finance.yahoo.com/quote/ADANIPORTS.NS/",
-      "asOf": "2026-12-12T18:46:03.498382+00:00",
-      "errors": []
-    },
-    "NSE:AFFLE": {
-      "inputs": {
-        "revenueGrowth": 26.23529980346038,
-        "profitGrowth": 23.03222748815166,
-        "marginChange": -0.44559814664420827,
-        "risingShare": 100.0,
-        "pe": 44.450787,
-        "roe": 13.281,
-        "de": 0.00124,
-        "stockReturn": -3.1937382648403956,
-        "vol20": 126662.1,
-        "vol6m": 308323.28571428574,
-        "marketReturn": 9.594521323205175
-      },
-      "quarters": [
-        {
-          "q": "2026-09-30",
-          "revenue": 783.593,
-          "pat": 129.799,
-          "margin": 17.89589748759879,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-06-30",
-          "revenue": 747.164,
-          "pat": 128.439,
-          "margin": 17.856588379525782,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-03-31",
-          "revenue": 724.377,
-          "pat": 119.514,
-          "margin": 17.635706268973202,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-12-31",
-          "revenue": 717.474,
-          "pat": 119.324,
-          "margin": 18.098495555239634,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-06-30",
-          "revenue": 620.74,
-          "pat": 105.5,
-          "margin": 18.341495634243,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-03-31",
-          "revenue": null,
-          "pat": null,
-          "margin": null,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        }
-      ],
-      "market": {
-        "stockReturn": -3.1937382648403956,
-        "vol20": 126662.1,
-        "vol6m": 308323.28571428574,
-        "price": 1558.0,
-        "change1d": -2.0372248438564555,
-        "marketTime": "2026-12-11T00:00:00+05:30"
-      },
-      "sector": "Communication Services",
-      "companyName": "AFFLE 3I LIMITED",
-      "currency": "INR",
-      "source": "Yahoo Finance (unofficial secondary feed)",
-      "sourceUrl": "https://finance.yahoo.com/quote/AFFLE.NS/",
-      "asOf": "2026-12-12T18:46:03.589575+00:00",
+      "asOf": "2026-12-12T18:50:33.517994+00:00",
       "errors": []
     },
     "NSE:ADANIENT": {
@@ -614,67 +453,67 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/ADANIENT.NS/",
-      "asOf": "2026-12-12T18:46:03.709833+00:00",
+      "asOf": "2026-12-12T18:50:34.161917+00:00",
       "errors": []
     },
-    "NSE:AIIL": {
+    "NSE:ADANIPORTS": {
       "inputs": {
-        "revenueGrowth": 12.5555867815047,
-        "profitGrowth": -45.585301289657956,
-        "marginChange": -15.698902112627906,
-        "risingShare": 25.0,
-        "pe": 25.918762,
-        "roe": 9.966999999999999,
-        "de": 0.18222000000000002,
-        "stockReturn": 1.6343548814958808,
-        "vol20": 69691.55,
-        "vol6m": 567303.9206349206,
+        "revenueGrowth": 24.262831821558727,
+        "profitGrowth": 9.272640055029434,
+        "marginChange": -1.5482343932113594,
+        "risingShare": 75.0,
+        "pe": 31.251669,
+        "roe": 15.634999999999998,
+        "de": 0.62663,
+        "stockReturn": 9.508770502101616,
+        "vol20": 2747883.7,
+        "vol6m": 2518264.8571428573,
         "marketReturn": 9.594521323205175,
-        "sectorReturn": 13.694404829483586
+        "sectorReturn": 2.525143624071613
       },
       "quarters": [
         {
           "q": "2026-09-30",
-          "revenue": 680.86,
-          "pat": 417.29,
-          "margin": 72.790294627383,
+          "revenue": 11340.4,
+          "pat": 3621.94,
+          "margin": 44.91631688476597,
           "cfo": null,
           "note": "Yahoo Finance quarterly statements; secondary feed"
         },
         {
           "q": "2026-06-30",
-          "revenue": 1469.54,
-          "pat": 1110.52,
-          "margin": 83.89564081277135,
+          "revenue": 10820.8,
+          "pat": 3620.4,
+          "margin": 44.6300643205678,
           "cfo": null,
           "note": "Yahoo Finance quarterly statements; secondary feed"
         },
         {
           "q": "2026-03-31",
-          "revenue": 310.71,
-          "pat": 59.75,
-          "margin": 39.879630523639406,
+          "revenue": 10737.58,
+          "pat": 3328.96,
+          "margin": 41.02544521204965,
           "cfo": null,
           "note": "Yahoo Finance quarterly statements; secondary feed"
         },
         {
           "q": "2025-12-31",
-          "revenue": 478.04,
-          "pat": 161.0,
-          "margin": 58.308928123169615,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-09-30",
-          "revenue": 604.91,
-          "pat": 766.87,
-          "margin": 88.48919674001091,
+          "revenue": 9704.59,
+          "pat": 3053.61,
+          "margin": 45.35709391123169,
           "cfo": null,
           "note": "Yahoo Finance quarterly statements; secondary feed"
         },
         {
           "q": "2025-06-30",
+          "revenue": 9126.14,
+          "pat": 3314.59,
+          "margin": 46.46455127797733,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-03-31",
           "revenue": null,
           "pat": null,
           "margin": null,
@@ -683,19 +522,99 @@
         }
       ],
       "market": {
-        "stockReturn": 1.6343548814958808,
-        "vol20": 69691.55,
-        "vol6m": 567303.9206349206,
-        "price": 534.7999877929688,
-        "change1d": 0.009347880873078473,
+        "stockReturn": 9.508770502101616,
+        "vol20": 2747883.7,
+        "vol6m": 2518264.8571428573,
+        "price": 1872.5999755859375,
+        "change1d": -0.5417502112630701,
         "marketTime": "2026-12-11T00:00:00+05:30"
       },
-      "sector": "Financial Services",
-      "companyName": "AUTHUM INVEST & INFRA LTD",
+      "sector": "Industrials",
+      "companyName": "ADANI PORT & SEZ LTD",
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
-      "sourceUrl": "https://finance.yahoo.com/quote/AIIL.NS/",
-      "asOf": "2026-12-12T18:46:04.009483+00:00",
+      "sourceUrl": "https://finance.yahoo.com/quote/ADANIPORTS.NS/",
+      "asOf": "2026-12-12T18:50:34.247596+00:00",
+      "errors": []
+    },
+    "NSE:AFFLE": {
+      "inputs": {
+        "revenueGrowth": 26.23529980346038,
+        "profitGrowth": 23.03222748815166,
+        "marginChange": -0.44559814664420827,
+        "risingShare": 100.0,
+        "pe": 44.450787,
+        "roe": 13.281,
+        "de": 0.00124,
+        "stockReturn": -3.1937382648403956,
+        "vol20": 126662.1,
+        "vol6m": 308323.28571428574,
+        "marketReturn": 9.594521323205175
+      },
+      "quarters": [
+        {
+          "q": "2026-09-30",
+          "revenue": 783.593,
+          "pat": 129.799,
+          "margin": 17.89589748759879,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-06-30",
+          "revenue": 747.164,
+          "pat": 128.439,
+          "margin": 17.856588379525782,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-03-31",
+          "revenue": 724.377,
+          "pat": 119.514,
+          "margin": 17.635706268973202,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-12-31",
+          "revenue": 717.474,
+          "pat": 119.324,
+          "margin": 18.098495555239634,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-06-30",
+          "revenue": 620.74,
+          "pat": 105.5,
+          "margin": 18.341495634243,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-03-31",
+          "revenue": null,
+          "pat": null,
+          "margin": null,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        }
+      ],
+      "market": {
+        "stockReturn": -3.1937382648403956,
+        "vol20": 126662.1,
+        "vol6m": 308323.28571428574,
+        "price": 1558.0,
+        "change1d": -2.0372248438564555,
+        "marketTime": "2026-12-11T00:00:00+05:30"
+      },
+      "sector": "Communication Services",
+      "companyName": "AFFLE 3I LIMITED",
+      "currency": "INR",
+      "source": "Yahoo Finance (unofficial secondary feed)",
+      "sourceUrl": "https://finance.yahoo.com/quote/AFFLE.NS/",
+      "asOf": "2026-12-12T18:50:34.289432+00:00",
       "errors": []
     },
     "NSE:APOLLOTYRE": {
@@ -784,7 +703,88 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/APOLLOTYRE.NS/",
-      "asOf": "2026-12-12T18:46:04.184605+00:00",
+      "asOf": "2026-12-12T18:50:35.128380+00:00",
+      "errors": []
+    },
+    "NSE:AIIL": {
+      "inputs": {
+        "revenueGrowth": 12.5555867815047,
+        "profitGrowth": -45.585301289657956,
+        "marginChange": -15.698902112627906,
+        "risingShare": 25.0,
+        "pe": 25.918762,
+        "roe": 9.966999999999999,
+        "de": 0.18222000000000002,
+        "stockReturn": 1.6343548814958808,
+        "vol20": 69691.55,
+        "vol6m": 567303.9206349206,
+        "marketReturn": 9.594521323205175,
+        "sectorReturn": 13.694404829483586
+      },
+      "quarters": [
+        {
+          "q": "2026-09-30",
+          "revenue": 680.86,
+          "pat": 417.29,
+          "margin": 72.790294627383,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-06-30",
+          "revenue": 1469.54,
+          "pat": 1110.52,
+          "margin": 83.89564081277135,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-03-31",
+          "revenue": 310.71,
+          "pat": 59.75,
+          "margin": 39.879630523639406,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-12-31",
+          "revenue": 478.04,
+          "pat": 161.0,
+          "margin": 58.308928123169615,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-09-30",
+          "revenue": 604.91,
+          "pat": 766.87,
+          "margin": 88.48919674001091,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-06-30",
+          "revenue": null,
+          "pat": null,
+          "margin": null,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        }
+      ],
+      "market": {
+        "stockReturn": 1.6343548814958808,
+        "vol20": 69691.55,
+        "vol6m": 567303.9206349206,
+        "price": 534.7999877929688,
+        "change1d": 0.009347880873078473,
+        "marketTime": "2026-12-11T00:00:00+05:30"
+      },
+      "sector": "Financial Services",
+      "companyName": "AUTHUM INVEST & INFRA LTD",
+      "currency": "INR",
+      "source": "Yahoo Finance (unofficial secondary feed)",
+      "sourceUrl": "https://finance.yahoo.com/quote/AIIL.NS/",
+      "asOf": "2026-12-12T18:50:35.154195+00:00",
       "errors": []
     },
     "NSE:ARE&M": {
@@ -857,7 +857,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/ARE&M.NS/",
-      "asOf": "2026-12-12T18:46:04.366964+00:00",
+      "asOf": "2026-12-12T18:50:35.183899+00:00",
       "errors": []
     },
     "NSE:AWFIS": {
@@ -946,80 +946,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/AWFIS.NS/",
-      "asOf": "2026-12-12T18:46:04.591400+00:00",
-      "errors": []
-    },
-    "NSE:BEL": {
-      "inputs": {
-        "revenueGrowth": 65.04840373535387,
-        "profitGrowth": 58.79720798837007,
-        "marginChange": 0.34372353116886956,
-        "risingShare": 75.0,
-        "pe": 47.840908,
-        "roe": 26.748,
-        "de": 0.0032400000000000003,
-        "stockReturn": 2.5453690214944036,
-        "vol20": 11601383.45,
-        "vol6m": 11386177.047619049,
-        "marketReturn": 9.594521323205175,
-        "sectorReturn": 2.525143624071613
-      },
-      "quarters": [
-        {
-          "q": "2026-09-30",
-          "revenue": 7327.72,
-          "pat": 1540.19,
-          "margin": 25.513665915182347,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-06-30",
-          "revenue": 5546.98,
-          "pat": 1054.34,
-          "margin": 22.13546830888159,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-03-31",
-          "revenue": 10224.43,
-          "pat": 2225.22,
-          "margin": 27.470480016978943,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-12-31",
-          "revenue": 7153.85,
-          "pat": 1579.1,
-          "margin": 27.842350622392136,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-06-30",
-          "revenue": 4439.74,
-          "pat": 969.91,
-          "margin": 25.169942384013478,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        }
-      ],
-      "market": {
-        "stockReturn": 2.5453690214944036,
-        "vol20": 11601383.45,
-        "vol6m": 11386177.047619049,
-        "price": 421.0,
-        "change1d": 0.4054405572438524,
-        "marketTime": "2026-12-11T00:00:00+05:30"
-      },
-      "sector": "Industrials",
-      "companyName": "BHARAT ELECTRONICS LTD",
-      "currency": "INR",
-      "source": "Yahoo Finance (unofficial secondary feed)",
-      "sourceUrl": "https://finance.yahoo.com/quote/BEL.NS/",
-      "asOf": "2026-12-12T18:46:04.889620+00:00",
+      "asOf": "2026-12-12T18:50:36.082107+00:00",
       "errors": []
     },
     "NSE:BHEL": {
@@ -1092,7 +1019,80 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/BHEL.NS/",
-      "asOf": "2026-12-12T18:46:04.930798+00:00",
+      "asOf": "2026-12-12T18:50:36.103080+00:00",
+      "errors": []
+    },
+    "NSE:BEL": {
+      "inputs": {
+        "revenueGrowth": 65.04840373535387,
+        "profitGrowth": 58.79720798837007,
+        "marginChange": 0.34372353116886956,
+        "risingShare": 75.0,
+        "pe": 47.840908,
+        "roe": 26.748,
+        "de": 0.0032400000000000003,
+        "stockReturn": 2.5453690214944036,
+        "vol20": 11601383.45,
+        "vol6m": 11386177.047619049,
+        "marketReturn": 9.594521323205175,
+        "sectorReturn": 2.525143624071613
+      },
+      "quarters": [
+        {
+          "q": "2026-09-30",
+          "revenue": 7327.72,
+          "pat": 1540.19,
+          "margin": 25.513665915182347,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-06-30",
+          "revenue": 5546.98,
+          "pat": 1054.34,
+          "margin": 22.13546830888159,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-03-31",
+          "revenue": 10224.43,
+          "pat": 2225.22,
+          "margin": 27.470480016978943,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-12-31",
+          "revenue": 7153.85,
+          "pat": 1579.1,
+          "margin": 27.842350622392136,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-06-30",
+          "revenue": 4439.74,
+          "pat": 969.91,
+          "margin": 25.169942384013478,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        }
+      ],
+      "market": {
+        "stockReturn": 2.5453690214944036,
+        "vol20": 11601383.45,
+        "vol6m": 11386177.047619049,
+        "price": 421.0,
+        "change1d": 0.4054405572438524,
+        "marketTime": "2026-12-11T00:00:00+05:30"
+      },
+      "sector": "Industrials",
+      "companyName": "BHARAT ELECTRONICS LTD",
+      "currency": "INR",
+      "source": "Yahoo Finance (unofficial secondary feed)",
+      "sourceUrl": "https://finance.yahoo.com/quote/BEL.NS/",
+      "asOf": "2026-12-12T18:50:36.284497+00:00",
       "errors": []
     },
     "NSE:CGPOWER": {
@@ -1171,7 +1171,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/CGPOWER.NS/",
-      "asOf": "2026-12-12T18:46:05.182654+00:00",
+      "asOf": "2026-12-12T18:50:36.960048+00:00",
       "errors": []
     },
     "NSE:CPSEETF": {
@@ -1196,7 +1196,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/CPSEETF.NS/",
-      "asOf": "2026-12-12T18:46:05.274198+00:00",
+      "asOf": "2026-12-12T18:50:37.009584+00:00",
       "errors": []
     },
     "NSE:CYIENT": {
@@ -1275,80 +1275,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/CYIENT.NS/",
-      "asOf": "2026-12-12T18:46:05.558193+00:00",
-      "errors": []
-    },
-    "NSE:CYIENTDLM": {
-      "inputs": {
-        "revenueGrowth": 41.18242842827742,
-        "profitGrowth": 355.76845772477566,
-        "marginChange": 0.5773901860246209,
-        "risingShare": 75.0,
-        "pe": 82.497635,
-        "roe": 8.1750005,
-        "de": 0.19061,
-        "stockReturn": -10.279126820582585,
-        "vol20": 223441.9,
-        "vol6m": 693652.3650793651,
-        "marketReturn": 9.594521323205175,
-        "sectorReturn": 2.525143624071613
-      },
-      "quarters": [
-        {
-          "q": "2026-09-30",
-          "revenue": 393.09,
-          "pat": 34.014,
-          "margin": 5.799944033173065,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-06-30",
-          "revenue": 373.8,
-          "pat": 16.285,
-          "margin": 7.508828250401284,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-03-31",
-          "revenue": 369.077,
-          "pat": 22.441,
-          "margin": 8.718776840605077,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-12-31",
-          "revenue": 303.347,
-          "pat": 11.233,
-          "margin": 5.511839576458643,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-06-30",
-          "revenue": 278.427,
-          "pat": 7.463,
-          "margin": 5.222553847148444,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        }
-      ],
-      "market": {
-        "stockReturn": -10.279126820582585,
-        "vol20": 223441.9,
-        "vol6m": 693652.3650793651,
-        "price": 875.9000244140625,
-        "change1d": 0.47029555844262383,
-        "marketTime": "2026-12-11T00:00:00+05:30"
-      },
-      "sector": "Industrials",
-      "companyName": "CYIENT DLM LIMITED",
-      "currency": "INR",
-      "source": "Yahoo Finance (unofficial secondary feed)",
-      "sourceUrl": "https://finance.yahoo.com/quote/CYIENTDLM.NS/",
-      "asOf": "2026-12-12T18:46:05.593683+00:00",
+      "asOf": "2026-12-12T18:50:37.226155+00:00",
       "errors": []
     },
     "NSE:DCXINDIA": {
@@ -1436,7 +1363,80 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/DCXINDIA.NS/",
-      "asOf": "2026-12-12T18:46:05.750690+00:00",
+      "asOf": "2026-12-12T18:50:37.863803+00:00",
+      "errors": []
+    },
+    "NSE:CYIENTDLM": {
+      "inputs": {
+        "revenueGrowth": 41.18242842827742,
+        "profitGrowth": 355.76845772477566,
+        "marginChange": 0.5773901860246209,
+        "risingShare": 75.0,
+        "pe": 82.497635,
+        "roe": 8.1750005,
+        "de": 0.19061,
+        "stockReturn": -10.279126820582585,
+        "vol20": 223441.9,
+        "vol6m": 693652.3650793651,
+        "marketReturn": 9.594521323205175,
+        "sectorReturn": 2.525143624071613
+      },
+      "quarters": [
+        {
+          "q": "2026-09-30",
+          "revenue": 393.09,
+          "pat": 34.014,
+          "margin": 5.799944033173065,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-06-30",
+          "revenue": 373.8,
+          "pat": 16.285,
+          "margin": 7.508828250401284,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-03-31",
+          "revenue": 369.077,
+          "pat": 22.441,
+          "margin": 8.718776840605077,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-12-31",
+          "revenue": 303.347,
+          "pat": 11.233,
+          "margin": 5.511839576458643,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-06-30",
+          "revenue": 278.427,
+          "pat": 7.463,
+          "margin": 5.222553847148444,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        }
+      ],
+      "market": {
+        "stockReturn": -10.279126820582585,
+        "vol20": 223441.9,
+        "vol6m": 693652.3650793651,
+        "price": 875.9000244140625,
+        "change1d": 0.47029555844262383,
+        "marketTime": "2026-12-11T00:00:00+05:30"
+      },
+      "sector": "Industrials",
+      "companyName": "CYIENT DLM LIMITED",
+      "currency": "INR",
+      "source": "Yahoo Finance (unofficial secondary feed)",
+      "sourceUrl": "https://finance.yahoo.com/quote/CYIENTDLM.NS/",
+      "asOf": "2026-12-12T18:50:37.951293+00:00",
       "errors": []
     },
     "NSE:DLF": {
@@ -1509,7 +1509,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/DLF.NS/",
-      "asOf": "2026-12-12T18:46:06.161904+00:00",
+      "asOf": "2026-12-12T18:50:38.324360+00:00",
       "errors": []
     },
     "NSE:EPACK": {
@@ -1581,7 +1581,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/EPACK.NS/",
-      "asOf": "2026-12-12T18:46:06.190476+00:00",
+      "asOf": "2026-12-12T18:50:38.773898+00:00",
       "errors": []
     },
     "NSE:FEDERALBNK": {
@@ -1652,7 +1652,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/FEDERALBNK.NS/",
-      "asOf": "2026-12-12T18:46:06.197278+00:00",
+      "asOf": "2026-12-12T18:50:38.962685+00:00",
       "errors": []
     },
     "NSE:GMRAIRPORT": {
@@ -1731,7 +1731,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/GMRAIRPORT.NS/",
-      "asOf": "2026-12-12T18:46:06.624956+00:00",
+      "asOf": "2026-12-12T18:50:39.222489+00:00",
       "errors": []
     },
     "NSE:GODREJIND": {
@@ -1804,7 +1804,31 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/GODREJIND.NS/",
-      "asOf": "2026-12-12T18:46:06.931161+00:00",
+      "asOf": "2026-12-12T18:50:39.717791+00:00",
+      "errors": []
+    },
+    "NSE:GOLDBETA": {
+      "inputs": {
+        "stockReturn": -16.93327973606521,
+        "vol20": 871048.55,
+        "vol6m": 635056.9603174604,
+        "marketReturn": 9.594521323205175
+      },
+      "quarters": [],
+      "market": {
+        "stockReturn": -16.93327973606521,
+        "vol20": 871048.55,
+        "vol6m": 635056.9603174604,
+        "price": 106.44999694824219,
+        "change1d": -0.8845480113031545,
+        "marketTime": "2026-12-11T00:00:00+05:30"
+      },
+      "sector": "",
+      "companyName": "UTIAMC-UTIGOLDBETA",
+      "currency": "INR",
+      "source": "Yahoo Finance (unofficial secondary feed)",
+      "sourceUrl": "https://finance.yahoo.com/quote/GOLDBETA.NS/",
+      "asOf": "2026-12-12T18:50:39.818819+00:00",
       "errors": []
     },
     "NSE:ICICIPRULI": {
@@ -1892,193 +1916,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/ICICIPRULI.NS/",
-      "asOf": "2026-12-12T18:46:07.304644+00:00",
-      "errors": []
-    },
-    "NSE:GOLDBETA": {
-      "inputs": {
-        "stockReturn": -16.93327973606521,
-        "vol20": 871048.55,
-        "vol6m": 635056.9603174604,
-        "marketReturn": 9.594521323205175
-      },
-      "quarters": [],
-      "market": {
-        "stockReturn": -16.93327973606521,
-        "vol20": 871048.55,
-        "vol6m": 635056.9603174604,
-        "price": 106.44999694824219,
-        "change1d": -0.8845480113031545,
-        "marketTime": "2026-12-11T00:00:00+05:30"
-      },
-      "sector": "",
-      "companyName": "UTIAMC-UTIGOLDBETA",
-      "currency": "INR",
-      "source": "Yahoo Finance (unofficial secondary feed)",
-      "sourceUrl": "https://finance.yahoo.com/quote/GOLDBETA.NS/",
-      "asOf": "2026-12-12T18:46:07.314348+00:00",
-      "errors": []
-    },
-    "NSE:INFY": {
-      "inputs": {
-        "revenueGrowth": 1.3593380614657091,
-        "profitGrowth": -2.6221692491060766,
-        "marginChange": -0.009270172101260243,
-        "risingShare": 25.0,
-        "pe": 15.940686,
-        "roe": 29.951,
-        "de": 0.08567,
-        "stockReturn": 13.824456204065783,
-        "vol20": 11555036.7,
-        "vol6m": 12440436.5,
-        "marketReturn": 9.594521323205175,
-        "sectorReturn": 14.41647878427894
-      },
-      "quarters": [
-        {
-          "q": "2026-09-30",
-          "revenue": 514.5,
-          "pat": 81.7,
-          "margin": 20.97181729834791,
-          "cfo": 101.4,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-06-30",
-          "revenue": 508.2,
-          "pat": 81.9,
-          "margin": 21.094057457693822,
-          "cfo": 103.6,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-03-31",
-          "revenue": 504.0,
-          "pat": 91.9,
-          "margin": 20.932539682539684,
-          "cfo": 93.7,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-12-31",
-          "revenue": 509.9,
-          "pat": 74.7,
-          "margin": 18.376152186703276,
-          "cfo": 96.2,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-09-30",
-          "revenue": 507.6,
-          "pat": 83.9,
-          "margin": 20.98108747044917,
-          "cfo": 115.7,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-06-30",
-          "revenue": null,
-          "pat": null,
-          "margin": null,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-03-31",
-          "revenue": null,
-          "pat": null,
-          "margin": null,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        }
-      ],
-      "market": {
-        "stockReturn": 13.824456204065783,
-        "vol20": 11555036.7,
-        "vol6m": 12440436.5,
-        "price": 1204.0,
-        "change1d": -1.9543973941368087,
-        "marketTime": "2026-12-11T00:00:00+05:30"
-      },
-      "sector": "Technology",
-      "companyName": "INFOSYS LIMITED",
-      "currency": "INR",
-      "source": "Yahoo Finance (unofficial secondary feed)",
-      "sourceUrl": "https://finance.yahoo.com/quote/INFY.NS/",
-      "asOf": "2026-12-12T18:46:07.476917+00:00",
-      "errors": []
-    },
-    "NSE:IRISDOREME": {
-      "inputs": {
-        "revenueGrowth": 40.247586516529466,
-        "profitGrowth": 23.323700123855538,
-        "marginChange": -1.2283169747867646,
-        "risingShare": 50.0,
-        "pe": 57.142857,
-        "roe": 11.7539994,
-        "de": 0.30207999999999996,
-        "stockReturn": -8.390130247584505,
-        "vol20": 195417.3,
-        "vol6m": 728735.1904761905,
-        "marketReturn": 9.594521323205175,
-        "sectorReturn": 3.3302911142756075
-      },
-      "quarters": [
-        {
-          "q": "2026-09-30",
-          "revenue": 62.1632,
-          "pat": 5.0781,
-          "margin": 12.149792803459283,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-06-30",
-          "revenue": 47.2373,
-          "pat": 4.0124,
-          "margin": 13.15231818922758,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-03-31",
-          "revenue": 60.4785,
-          "pat": 6.4334,
-          "margin": 15.762791735906148,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-12-31",
-          "revenue": 48.668,
-          "pat": 3.0112,
-          "margin": 9.909796991863237,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-09-30",
-          "revenue": 44.3239,
-          "pat": 4.1177,
-          "margin": 13.378109778246047,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        }
-      ],
-      "market": {
-        "stockReturn": -8.390130247584505,
-        "vol20": 195417.3,
-        "vol6m": 728735.1904761905,
-        "price": 56.45000076293945,
-        "change1d": 0.8576014503619112,
-        "marketTime": "2026-12-11T00:00:00+05:30"
-      },
-      "sector": "Consumer Cyclical",
-      "companyName": "IRIS CLOTHINGS LIMITED",
-      "currency": "INR",
-      "source": "Yahoo Finance (unofficial secondary feed)",
-      "sourceUrl": "https://finance.yahoo.com/quote/IRISDOREME.NS/",
-      "asOf": "2026-12-12T18:46:07.774107+00:00",
+      "asOf": "2026-12-12T18:50:40.262419+00:00",
       "errors": []
     },
     "NSE:IRCON": {
@@ -2167,7 +2005,242 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/IRCON.NS/",
-      "asOf": "2026-12-12T18:46:07.883745+00:00",
+      "asOf": "2026-12-12T18:50:40.614468+00:00",
+      "errors": []
+    },
+    "NSE:INFY": {
+      "inputs": {
+        "revenueGrowth": 1.3593380614657091,
+        "profitGrowth": -2.6221692491060766,
+        "marginChange": -0.009270172101260243,
+        "risingShare": 25.0,
+        "pe": 15.940686,
+        "roe": 29.951,
+        "de": 0.08567,
+        "stockReturn": 13.824456204065783,
+        "vol20": 11555036.7,
+        "vol6m": 12440436.5,
+        "marketReturn": 9.594521323205175,
+        "sectorReturn": 14.41647878427894
+      },
+      "quarters": [
+        {
+          "q": "2026-09-30",
+          "revenue": 514.5,
+          "pat": 81.7,
+          "margin": 20.97181729834791,
+          "cfo": 101.4,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-06-30",
+          "revenue": 508.2,
+          "pat": 81.9,
+          "margin": 21.094057457693822,
+          "cfo": 103.6,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-03-31",
+          "revenue": 504.0,
+          "pat": 91.9,
+          "margin": 20.932539682539684,
+          "cfo": 93.7,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-12-31",
+          "revenue": 509.9,
+          "pat": 74.7,
+          "margin": 18.376152186703276,
+          "cfo": 96.2,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-09-30",
+          "revenue": 507.6,
+          "pat": 83.9,
+          "margin": 20.98108747044917,
+          "cfo": 115.7,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-06-30",
+          "revenue": null,
+          "pat": null,
+          "margin": null,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-03-31",
+          "revenue": null,
+          "pat": null,
+          "margin": null,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        }
+      ],
+      "market": {
+        "stockReturn": 13.824456204065783,
+        "vol20": 11555036.7,
+        "vol6m": 12440436.5,
+        "price": 1204.0,
+        "change1d": -1.9543973941368087,
+        "marketTime": "2026-12-11T00:00:00+05:30"
+      },
+      "sector": "Technology",
+      "companyName": "INFOSYS LIMITED",
+      "currency": "INR",
+      "source": "Yahoo Finance (unofficial secondary feed)",
+      "sourceUrl": "https://finance.yahoo.com/quote/INFY.NS/",
+      "asOf": "2026-12-12T18:50:40.661896+00:00",
+      "errors": []
+    },
+    "NSE:IRISDOREME": {
+      "inputs": {
+        "revenueGrowth": 40.247586516529466,
+        "profitGrowth": 23.323700123855538,
+        "marginChange": -1.2283169747867646,
+        "risingShare": 50.0,
+        "pe": 57.142857,
+        "roe": 11.7539994,
+        "de": 0.30207999999999996,
+        "stockReturn": -8.390130247584505,
+        "vol20": 195417.3,
+        "vol6m": 728735.1904761905,
+        "marketReturn": 9.594521323205175,
+        "sectorReturn": 3.3302911142756075
+      },
+      "quarters": [
+        {
+          "q": "2026-09-30",
+          "revenue": 62.1632,
+          "pat": 5.0781,
+          "margin": 12.149792803459283,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-06-30",
+          "revenue": 47.2373,
+          "pat": 4.0124,
+          "margin": 13.15231818922758,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-03-31",
+          "revenue": 60.4785,
+          "pat": 6.4334,
+          "margin": 15.762791735906148,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-12-31",
+          "revenue": 48.668,
+          "pat": 3.0112,
+          "margin": 9.909796991863237,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-09-30",
+          "revenue": 44.3239,
+          "pat": 4.1177,
+          "margin": 13.378109778246047,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        }
+      ],
+      "market": {
+        "stockReturn": -8.390130247584505,
+        "vol20": 195417.3,
+        "vol6m": 728735.1904761905,
+        "price": 56.45000076293945,
+        "change1d": 0.8576014503619112,
+        "marketTime": "2026-12-11T00:00:00+05:30"
+      },
+      "sector": "Consumer Cyclical",
+      "companyName": "IRIS CLOTHINGS LIMITED",
+      "currency": "INR",
+      "source": "Yahoo Finance (unofficial secondary feed)",
+      "sourceUrl": "https://finance.yahoo.com/quote/IRISDOREME.NS/",
+      "asOf": "2026-12-12T18:50:41.024958+00:00",
+      "errors": []
+    },
+    "NSE:JWL": {
+      "inputs": {
+        "revenueGrowth": -1.736804499103195,
+        "profitGrowth": 2.8348793903688385,
+        "marginChange": -1.3022971808917667,
+        "risingShare": 50.0,
+        "pe": 53.61111,
+        "roe": 5.277,
+        "de": 0.48841,
+        "stockReturn": -16.40609037236581,
+        "vol20": 11473300.75,
+        "vol6m": 3205269.9523809524,
+        "marketReturn": 9.594521323205175,
+        "sectorReturn": 2.525143624071613
+      },
+      "quarters": [
+        {
+          "q": "2026-09-30",
+          "revenue": 772.1969,
+          "pat": 47.8792,
+          "margin": 9.788228883073733,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-06-30",
+          "revenue": 670.7354,
+          "pat": 28.2546,
+          "margin": 6.8953420380078345,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-03-31",
+          "revenue": 780.1507,
+          "pat": 28.8275,
+          "margin": 8.394032076110424,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-12-31",
+          "revenue": 890.3641,
+          "pat": 62.9947,
+          "margin": 11.150741589873176,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-09-30",
+          "revenue": 785.8455,
+          "pat": 46.5593,
+          "margin": 11.0905260639655,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        }
+      ],
+      "market": {
+        "stockReturn": -16.40609037236581,
+        "vol20": 11473300.75,
+        "vol6m": 3205269.9523809524,
+        "price": 202.63999938964844,
+        "change1d": -1.156038817955518,
+        "marketTime": "2026-12-11T00:00:00+05:30"
+      },
+      "sector": "Industrials",
+      "companyName": "JUPITER WAGONS LIMITED",
+      "currency": "INR",
+      "source": "Yahoo Finance (unofficial secondary feed)",
+      "sourceUrl": "https://finance.yahoo.com/quote/JWL.NS/",
+      "asOf": "2026-12-12T18:50:41.580889+00:00",
       "errors": []
     },
     "NSE:JSWENERGY": {
@@ -2246,80 +2319,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/JSWENERGY.NS/",
-      "asOf": "2026-12-12T18:46:08.075029+00:00",
-      "errors": []
-    },
-    "NSE:JWL": {
-      "inputs": {
-        "revenueGrowth": -1.736804499103195,
-        "profitGrowth": 2.8348793903688385,
-        "marginChange": -1.3022971808917667,
-        "risingShare": 50.0,
-        "pe": 53.61111,
-        "roe": 5.277,
-        "de": 0.48841,
-        "stockReturn": -16.40609037236581,
-        "vol20": 11473300.75,
-        "vol6m": 3205269.9523809524,
-        "marketReturn": 9.594521323205175,
-        "sectorReturn": 2.525143624071613
-      },
-      "quarters": [
-        {
-          "q": "2026-09-30",
-          "revenue": 772.1969,
-          "pat": 47.8792,
-          "margin": 9.788228883073733,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-06-30",
-          "revenue": 670.7354,
-          "pat": 28.2546,
-          "margin": 6.8953420380078345,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-03-31",
-          "revenue": 780.1507,
-          "pat": 28.8275,
-          "margin": 8.394032076110424,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-12-31",
-          "revenue": 890.3641,
-          "pat": 62.9947,
-          "margin": 11.150741589873176,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-09-30",
-          "revenue": 785.8455,
-          "pat": 46.5593,
-          "margin": 11.0905260639655,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        }
-      ],
-      "market": {
-        "stockReturn": -16.40609037236581,
-        "vol20": 11473300.75,
-        "vol6m": 3205269.9523809524,
-        "price": 202.63999938964844,
-        "change1d": -1.156038817955518,
-        "marketTime": "2026-12-11T00:00:00+05:30"
-      },
-      "sector": "Industrials",
-      "companyName": "JUPITER WAGONS LIMITED",
-      "currency": "INR",
-      "source": "Yahoo Finance (unofficial secondary feed)",
-      "sourceUrl": "https://finance.yahoo.com/quote/JWL.NS/",
-      "asOf": "2026-12-12T18:46:08.321269+00:00",
+      "asOf": "2026-12-12T18:50:41.603758+00:00",
       "errors": []
     },
     "NSE:JYOTISTRUC": {
@@ -2392,88 +2392,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/JYOTISTRUC.NS/",
-      "asOf": "2026-12-12T18:46:08.454988+00:00",
-      "errors": []
-    },
-    "NSE:KALYANKJIL": {
-      "inputs": {
-        "revenueGrowth": 31.39742663784464,
-        "profitGrowth": 63.94572185328779,
-        "marginChange": -0.0015692188333780166,
-        "risingShare": 50.0,
-        "pe": 44.506134,
-        "roe": 26.738,
-        "de": 0.92305,
-        "stockReturn": 12.995922089633204,
-        "vol20": 13300802.7,
-        "vol6m": 16574465.007936507,
-        "marketReturn": 9.594521323205175,
-        "sectorReturn": 3.3302911142756075
-      },
-      "quarters": [
-        {
-          "q": "2026-09-30",
-          "revenue": 10322.616,
-          "pat": 427.095,
-          "margin": 5.010977837400906,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-06-30",
-          "revenue": 10588.927,
-          "pat": 348.665,
-          "margin": 4.886991854793219,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-03-31",
-          "revenue": 10274.942,
-          "pat": 409.503,
-          "margin": 6.059751967456362,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-12-31",
-          "revenue": 10343.417,
-          "pat": 416.29,
-          "margin": 6.20295981492383,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-09-30",
-          "revenue": 7856.026,
-          "pat": 260.51,
-          "margin": 5.012547056234284,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-06-30",
-          "revenue": null,
-          "pat": null,
-          "margin": null,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        }
-      ],
-      "market": {
-        "stockReturn": 12.995922089633204,
-        "vol20": 13300802.7,
-        "vol6m": 16574465.007936507,
-        "price": 689.4000244140625,
-        "change1d": -2.983387545769922,
-        "marketTime": "2026-12-11T00:00:00+05:30"
-      },
-      "sector": "Consumer Cyclical",
-      "companyName": "KALYAN JEWELLERS IND LTD",
-      "currency": "INR",
-      "source": "Yahoo Finance (unofficial secondary feed)",
-      "sourceUrl": "https://finance.yahoo.com/quote/KALYANKJIL.NS/",
-      "asOf": "2026-12-12T18:46:08.619815+00:00",
+      "asOf": "2026-12-12T18:50:41.966934+00:00",
       "errors": []
     },
     "NSE:LEMONTREE": {
@@ -2554,7 +2473,88 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/LEMONTREE.NS/",
-      "asOf": "2026-12-12T18:46:08.877851+00:00",
+      "asOf": "2026-12-12T18:50:42.405423+00:00",
+      "errors": []
+    },
+    "NSE:KALYANKJIL": {
+      "inputs": {
+        "revenueGrowth": 31.39742663784464,
+        "profitGrowth": 63.94572185328779,
+        "marginChange": -0.0015692188333780166,
+        "risingShare": 50.0,
+        "pe": 44.506134,
+        "roe": 26.738,
+        "de": 0.92305,
+        "stockReturn": 12.995922089633204,
+        "vol20": 13300802.7,
+        "vol6m": 16574465.007936507,
+        "marketReturn": 9.594521323205175,
+        "sectorReturn": 3.3302911142756075
+      },
+      "quarters": [
+        {
+          "q": "2026-09-30",
+          "revenue": 10322.616,
+          "pat": 427.095,
+          "margin": 5.010977837400906,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-06-30",
+          "revenue": 10588.927,
+          "pat": 348.665,
+          "margin": 4.886991854793219,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-03-31",
+          "revenue": 10274.942,
+          "pat": 409.503,
+          "margin": 6.059751967456362,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-12-31",
+          "revenue": 10343.417,
+          "pat": 416.29,
+          "margin": 6.20295981492383,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-09-30",
+          "revenue": 7856.026,
+          "pat": 260.51,
+          "margin": 5.012547056234284,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-06-30",
+          "revenue": null,
+          "pat": null,
+          "margin": null,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        }
+      ],
+      "market": {
+        "stockReturn": 12.995922089633204,
+        "vol20": 13300802.7,
+        "vol6m": 16574465.007936507,
+        "price": 689.4000244140625,
+        "change1d": -2.983387545769922,
+        "marketTime": "2026-12-11T00:00:00+05:30"
+      },
+      "sector": "Consumer Cyclical",
+      "companyName": "KALYAN JEWELLERS IND LTD",
+      "currency": "INR",
+      "source": "Yahoo Finance (unofficial secondary feed)",
+      "sourceUrl": "https://finance.yahoo.com/quote/KALYANKJIL.NS/",
+      "asOf": "2026-12-12T18:50:42.576323+00:00",
       "errors": []
     },
     "NSE:LOKESHMACH": {
@@ -2643,7 +2643,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/LOKESHMACH.NS/",
-      "asOf": "2026-12-12T18:46:09.097855+00:00",
+      "asOf": "2026-12-12T18:50:42.910867+00:00",
       "errors": []
     },
     "NSE:MANAPPURAM": {
@@ -2722,7 +2722,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/MANAPPURAM.NS/",
-      "asOf": "2026-12-12T18:46:09.250155+00:00",
+      "asOf": "2026-12-12T18:50:43.317433+00:00",
       "errors": []
     },
     "NSE:MEDIASSIST": {
@@ -2811,7 +2811,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/MEDIASSIST.NS/",
-      "asOf": "2026-12-12T18:46:09.391563+00:00",
+      "asOf": "2026-12-12T18:50:43.423867+00:00",
       "errors": []
     },
     "NSE:NCC": {
@@ -2884,7 +2884,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/NCC.NS/",
-      "asOf": "2026-12-12T18:46:09.668023+00:00",
+      "asOf": "2026-12-12T18:50:43.834471+00:00",
       "errors": []
     },
     "NSE:NHPC": {
@@ -2965,7 +2965,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/NHPC.NS/",
-      "asOf": "2026-12-12T18:46:09.710061+00:00",
+      "asOf": "2026-12-12T18:50:44.134787+00:00",
       "errors": []
     },
     "NSE:NTPC": {
@@ -3045,7 +3045,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/NTPC.NS/",
-      "asOf": "2026-12-12T18:46:09.911519+00:00",
+      "asOf": "2026-12-12T18:50:44.364717+00:00",
       "errors": []
     },
     "NSE:OLECTRA": {
@@ -3118,7 +3118,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/OLECTRA.NS/",
-      "asOf": "2026-12-12T18:46:10.293332+00:00",
+      "asOf": "2026-12-12T18:50:44.948408+00:00",
       "errors": []
     },
     "NSE:PFC": {
@@ -3198,7 +3198,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/PFC.NS/",
-      "asOf": "2026-12-12T18:46:10.343371+00:00",
+      "asOf": "2026-12-12T18:50:44.985865+00:00",
       "errors": []
     },
     "NSE:POONAWALLA": {
@@ -3279,7 +3279,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/POONAWALLA.NS/",
-      "asOf": "2026-12-12T18:46:10.481599+00:00",
+      "asOf": "2026-12-12T18:50:45.266959+00:00",
       "errors": []
     },
     "NSE:PRESTIGE": {
@@ -3352,7 +3352,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/PRESTIGE.NS/",
-      "asOf": "2026-12-12T18:46:10.829525+00:00",
+      "asOf": "2026-12-12T18:50:45.811418+00:00",
       "errors": []
     },
     "NSE:PRAJIND": {
@@ -3430,7 +3430,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/PRAJIND.NS/",
-      "asOf": "2026-12-12T18:46:10.921478+00:00",
+      "asOf": "2026-12-12T18:50:45.924847+00:00",
       "errors": []
     },
     "NSE:PURVA": {
@@ -3511,7 +3511,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/PURVA.NS/",
-      "asOf": "2026-12-12T18:46:10.938974+00:00",
+      "asOf": "2026-12-12T18:50:46.207096+00:00",
       "errors": []
     },
     "NSE:RAILTEL": {
@@ -3583,7 +3583,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/RAILTEL.NS/",
-      "asOf": "2026-12-12T18:46:11.371990+00:00",
+      "asOf": "2026-12-12T18:50:46.728065+00:00",
       "errors": []
     },
     "NSE:RADICO": {
@@ -3662,7 +3662,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/RADICO.NS/",
-      "asOf": "2026-12-12T18:46:11.448991+00:00",
+      "asOf": "2026-12-12T18:50:46.784292+00:00",
       "errors": []
     },
     "NSE:RHFL": {
@@ -3697,7 +3697,31 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/RHFL.NS/",
-      "asOf": "2026-12-12T18:46:11.471075+00:00",
+      "asOf": "2026-12-12T18:50:47.196510+00:00",
+      "errors": []
+    },
+    "NSE:SILVER1": {
+      "inputs": {
+        "stockReturn": -34.772928692333274,
+        "vol20": 16907732.3,
+        "vol6m": 9835619.849206349,
+        "marketReturn": 9.594521323205175
+      },
+      "quarters": [],
+      "market": {
+        "stockReturn": -34.772928692333274,
+        "vol20": 16907732.3,
+        "vol6m": 9835619.849206349,
+        "price": 14.649999618530273,
+        "change1d": -2.593087395691074,
+        "marketTime": "2026-12-11T00:00:00+05:30"
+      },
+      "sector": "",
+      "companyName": "KOTAKMAMC - KOTAKSILVE",
+      "currency": "INR",
+      "source": "Yahoo Finance (unofficial secondary feed)",
+      "sourceUrl": "https://finance.yahoo.com/quote/SILVER1.NS/",
+      "asOf": "2026-12-12T18:50:47.668856+00:00",
       "errors": []
     },
     "NSE:RPOWER": {
@@ -3785,7 +3809,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/RPOWER.NS/",
-      "asOf": "2026-12-12T18:46:11.944826+00:00",
+      "asOf": "2026-12-12T18:50:47.790784+00:00",
       "errors": []
     },
     "NSE:SJVN": {
@@ -3858,31 +3882,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/SJVN.NS/",
-      "asOf": "2026-12-12T18:46:11.966848+00:00",
-      "errors": []
-    },
-    "NSE:SILVER1": {
-      "inputs": {
-        "stockReturn": -34.772928692333274,
-        "vol20": 16907732.3,
-        "vol6m": 9835619.849206349,
-        "marketReturn": 9.594521323205175
-      },
-      "quarters": [],
-      "market": {
-        "stockReturn": -34.772928692333274,
-        "vol20": 16907732.3,
-        "vol6m": 9835619.849206349,
-        "price": 14.649999618530273,
-        "change1d": -2.593087395691074,
-        "marketTime": "2026-12-11T00:00:00+05:30"
-      },
-      "sector": "",
-      "companyName": "KOTAKMAMC - KOTAKSILVE",
-      "currency": "INR",
-      "source": "Yahoo Finance (unofficial secondary feed)",
-      "sourceUrl": "https://finance.yahoo.com/quote/SILVER1.NS/",
-      "asOf": "2026-12-12T18:46:12.080763+00:00",
+      "asOf": "2026-12-12T18:50:48.025221+00:00",
       "errors": []
     },
     "NSE:SULA": {
@@ -3963,21 +3963,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/SULA.NS/",
-      "asOf": "2026-12-12T18:46:12.482987+00:00",
-      "errors": []
-    },
-    "NSE:TATAMOTORS": {
-      "inputs": {
-        "marketReturn": 9.594521323205175
-      },
-      "quarters": [],
-      "market": {},
-      "sector": "",
-      "companyName": "TATAMOTORS",
-      "currency": "INR",
-      "source": "Yahoo Finance (unofficial secondary feed)",
-      "sourceUrl": "https://finance.yahoo.com/quote/TATAMOTORS.NS/",
-      "asOf": "2026-12-12T18:46:12.652200+00:00",
+      "asOf": "2026-12-12T18:50:48.454946+00:00",
       "errors": []
     },
     "NSE:TATAMTRDVR": {
@@ -3991,7 +3977,21 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/TATAMTRDVR.NS/",
-      "asOf": "2026-12-12T18:46:12.759845+00:00",
+      "asOf": "2026-12-12T18:50:49.016888+00:00",
+      "errors": []
+    },
+    "NSE:TATAMOTORS": {
+      "inputs": {
+        "marketReturn": 9.594521323205175
+      },
+      "quarters": [],
+      "market": {},
+      "sector": "",
+      "companyName": "TATAMOTORS",
+      "currency": "INR",
+      "source": "Yahoo Finance (unofficial secondary feed)",
+      "sourceUrl": "https://finance.yahoo.com/quote/TATAMOTORS.NS/",
+      "asOf": "2026-12-12T18:50:49.018114+00:00",
       "errors": []
     },
     "NSE:TATAPOWER": {
@@ -4080,7 +4080,86 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/TATAPOWER.NS/",
-      "asOf": "2026-12-12T18:46:13.216501+00:00",
+      "asOf": "2026-12-12T18:50:49.560315+00:00",
+      "errors": []
+    },
+    "NSE:TITAN": {
+      "inputs": {
+        "marginChange": 2.2684433954532786,
+        "risingShare": 75.0,
+        "pe": 60.73204,
+        "roe": 45.271,
+        "de": 2.18562,
+        "stockReturn": -3.5131380652195676,
+        "vol20": 1150979.45,
+        "vol6m": 892111.8412698413,
+        "marketReturn": 9.594521323205175,
+        "sectorReturn": 3.3302911142756075
+      },
+      "quarters": [
+        {
+          "q": "2026-09-30",
+          "revenue": 20337.0,
+          "pat": 2393.0,
+          "margin": 13.37955450656439,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-06-30",
+          "revenue": 20787.0,
+          "pat": 1777.0,
+          "margin": 12.671381151681338,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-03-31",
+          "revenue": 20607.0,
+          "pat": 1179.0,
+          "margin": 8.205949434658127,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-12-31",
+          "revenue": 24915.0,
+          "pat": 1684.0,
+          "margin": 10.058197872767408,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-09-30",
+          "revenue": null,
+          "pat": null,
+          "margin": null,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-06-30",
+          "revenue": 14814.0,
+          "pat": 1091.0,
+          "margin": 11.11111111111111,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        }
+      ],
+      "market": {
+        "stockReturn": -3.5131380652195676,
+        "vol20": 1150979.45,
+        "vol6m": 892111.8412698413,
+        "price": 4811.7998046875,
+        "change1d": -0.03947879069932103,
+        "marketTime": "2026-12-11T00:00:00+05:30"
+      },
+      "sector": "Consumer Cyclical",
+      "companyName": "TITAN COMPANY LIMITED",
+      "currency": "INR",
+      "source": "Yahoo Finance (unofficial secondary feed)",
+      "sourceUrl": "https://finance.yahoo.com/quote/TITAN.NS/",
+      "asOf": "2026-12-12T18:50:49.848015+00:00",
       "errors": []
     },
     "NSE:TRIDENT": {
@@ -4169,86 +4248,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/TRIDENT.NS/",
-      "asOf": "2026-12-12T18:46:13.224440+00:00",
-      "errors": []
-    },
-    "NSE:TITAN": {
-      "inputs": {
-        "marginChange": 2.2684433954532786,
-        "risingShare": 75.0,
-        "pe": 60.73204,
-        "roe": 45.271,
-        "de": 2.18562,
-        "stockReturn": -3.5131380652195676,
-        "vol20": 1150979.45,
-        "vol6m": 892111.8412698413,
-        "marketReturn": 9.594521323205175,
-        "sectorReturn": 3.3302911142756075
-      },
-      "quarters": [
-        {
-          "q": "2026-09-30",
-          "revenue": 20337.0,
-          "pat": 2393.0,
-          "margin": 13.37955450656439,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-06-30",
-          "revenue": 20787.0,
-          "pat": 1777.0,
-          "margin": 12.671381151681338,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-03-31",
-          "revenue": 20607.0,
-          "pat": 1179.0,
-          "margin": 8.205949434658127,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-12-31",
-          "revenue": 24915.0,
-          "pat": 1684.0,
-          "margin": 10.058197872767408,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-09-30",
-          "revenue": null,
-          "pat": null,
-          "margin": null,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-06-30",
-          "revenue": 14814.0,
-          "pat": 1091.0,
-          "margin": 11.11111111111111,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        }
-      ],
-      "market": {
-        "stockReturn": -3.5131380652195676,
-        "vol20": 1150979.45,
-        "vol6m": 892111.8412698413,
-        "price": 4811.7998046875,
-        "change1d": -0.03947879069932103,
-        "marketTime": "2026-12-11T00:00:00+05:30"
-      },
-      "sector": "Consumer Cyclical",
-      "companyName": "TITAN COMPANY LIMITED",
-      "currency": "INR",
-      "source": "Yahoo Finance (unofficial secondary feed)",
-      "sourceUrl": "https://finance.yahoo.com/quote/TITAN.NS/",
-      "asOf": "2026-12-12T18:46:13.331407+00:00",
+      "asOf": "2026-12-12T18:50:49.876385+00:00",
       "errors": []
     },
     "NSE:WELCORP": {
@@ -4329,32 +4329,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/WELCORP.NS/",
-      "asOf": "2026-12-12T18:46:13.781033+00:00",
-      "errors": []
-    },
-    "NSE:DCG": {
-      "inputs": {
-        "pe": 29.276728,
-        "stockReturn": -27.36486486486487,
-        "vol20": 21420.0,
-        "vol6m": 23809.52380952381,
-        "marketReturn": 9.594521323205175
-      },
-      "quarters": [],
-      "market": {
-        "stockReturn": -27.36486486486487,
-        "vol20": 21420.0,
-        "vol6m": 23809.52380952381,
-        "price": 53.75,
-        "change1d": 4.3689320388349495,
-        "marketTime": "2026-12-11T00:00:00+05:30"
-      },
-      "sector": "",
-      "companyName": "DCG.NS,0P0001SPAE,75600",
-      "currency": "INR",
-      "source": "Yahoo Finance (unofficial secondary feed)",
-      "sourceUrl": "https://finance.yahoo.com/quote/DCG.NS/",
-      "asOf": "2026-12-12T18:46:13.835749+00:00",
+      "asOf": "2026-12-12T18:50:50.489608+00:00",
       "errors": []
     },
     "NSE:WELSPUNLIV": {
@@ -4443,7 +4418,32 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/WELSPUNLIV.NS/",
-      "asOf": "2026-12-12T18:46:13.842911+00:00",
+      "asOf": "2026-12-12T18:50:50.631164+00:00",
+      "errors": []
+    },
+    "NSE:DCG": {
+      "inputs": {
+        "pe": 29.276728,
+        "stockReturn": -27.36486486486487,
+        "vol20": 21420.0,
+        "vol6m": 23809.52380952381,
+        "marketReturn": 9.594521323205175
+      },
+      "quarters": [],
+      "market": {
+        "stockReturn": -27.36486486486487,
+        "vol20": 21420.0,
+        "vol6m": 23809.52380952381,
+        "price": 53.75,
+        "change1d": 4.3689320388349495,
+        "marketTime": "2026-12-11T00:00:00+05:30"
+      },
+      "sector": "",
+      "companyName": "DCG.NS,0P0001SPAE,75600",
+      "currency": "INR",
+      "source": "Yahoo Finance (unofficial secondary feed)",
+      "sourceUrl": "https://finance.yahoo.com/quote/DCG.NS/",
+      "asOf": "2026-12-12T18:50:50.703520+00:00",
       "errors": []
     },
     "NSE:SMCGLOBAL": {
@@ -4523,7 +4523,80 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/SMCGLOBAL.NS/",
-      "asOf": "2026-12-12T18:46:14.252376+00:00",
+      "asOf": "2026-12-12T18:50:51.453300+00:00",
+      "errors": []
+    },
+    "NSE:HINDCOPPER": {
+      "inputs": {
+        "revenueGrowth": 81.36220152216434,
+        "profitGrowth": 162.47299813780262,
+        "marginChange": 15.830053343444852,
+        "risingShare": 50.0,
+        "pe": 26.193293,
+        "roe": 40.861999999999995,
+        "de": 0.0002,
+        "stockReturn": -25.108689953198816,
+        "vol20": 3725970.5,
+        "vol6m": 6953558.293650794,
+        "marketReturn": 9.594521323205175,
+        "sectorReturn": -11.50582187405844
+      },
+      "quarters": [
+        {
+          "q": "2026-06-30",
+          "revenue": 936.5,
+          "pat": 352.37,
+          "margin": 48.891617725573944,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-03-31",
+          "revenue": 1156.08,
+          "pat": 444.27,
+          "margin": 48.46809909348834,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-12-31",
+          "revenue": 687.34,
+          "pat": 156.23,
+          "margin": 28.600110571187475,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-09-30",
+          "revenue": 718.04,
+          "pat": 183.79,
+          "margin": 33.168068631274025,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-06-30",
+          "revenue": 516.37,
+          "pat": 134.25,
+          "margin": 33.06156438212909,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        }
+      ],
+      "market": {
+        "stockReturn": -25.108689953198816,
+        "vol20": 3725970.5,
+        "vol6m": 6953558.293650794,
+        "price": 397.54998779296875,
+        "change1d": -0.3883784231626497,
+        "marketTime": "2026-12-11T00:00:00+05:30"
+      },
+      "sector": "Basic Materials",
+      "companyName": "HINDUSTAN COPPER LTD",
+      "currency": "INR",
+      "source": "Yahoo Finance (unofficial secondary feed)",
+      "sourceUrl": "https://finance.yahoo.com/quote/HINDCOPPER.NS/",
+      "asOf": "2026-12-12T18:50:51.684127+00:00",
       "errors": []
     },
     "NSE:MOTILALOFS": {
@@ -4602,234 +4675,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/MOTILALOFS.NS/",
-      "asOf": "2026-12-12T18:46:14.376966+00:00",
-      "errors": []
-    },
-    "NSE:HINDCOPPER": {
-      "inputs": {
-        "revenueGrowth": 81.36220152216434,
-        "profitGrowth": 162.47299813780262,
-        "marginChange": 15.830053343444852,
-        "risingShare": 50.0,
-        "pe": 26.193293,
-        "roe": 40.861999999999995,
-        "de": 0.0002,
-        "stockReturn": -25.108689953198816,
-        "vol20": 3725970.5,
-        "vol6m": 6953558.293650794,
-        "marketReturn": 9.594521323205175,
-        "sectorReturn": -11.50582187405844
-      },
-      "quarters": [
-        {
-          "q": "2026-06-30",
-          "revenue": 936.5,
-          "pat": 352.37,
-          "margin": 48.891617725573944,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-03-31",
-          "revenue": 1156.08,
-          "pat": 444.27,
-          "margin": 48.46809909348834,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-12-31",
-          "revenue": 687.34,
-          "pat": 156.23,
-          "margin": 28.600110571187475,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-09-30",
-          "revenue": 718.04,
-          "pat": 183.79,
-          "margin": 33.168068631274025,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-06-30",
-          "revenue": 516.37,
-          "pat": 134.25,
-          "margin": 33.06156438212909,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        }
-      ],
-      "market": {
-        "stockReturn": -25.108689953198816,
-        "vol20": 3725970.5,
-        "vol6m": 6953558.293650794,
-        "price": 397.54998779296875,
-        "change1d": -0.3883784231626497,
-        "marketTime": "2026-12-11T00:00:00+05:30"
-      },
-      "sector": "Basic Materials",
-      "companyName": "HINDUSTAN COPPER LTD",
-      "currency": "INR",
-      "source": "Yahoo Finance (unofficial secondary feed)",
-      "sourceUrl": "https://finance.yahoo.com/quote/HINDCOPPER.NS/",
-      "asOf": "2026-12-12T18:46:14.557238+00:00",
-      "errors": []
-    },
-    "NSE:AARTIIND": {
-      "inputs": {
-        "revenueGrowth": 119.04477611940298,
-        "profitGrowth": 290.6976744186046,
-        "marginChange": 3.313538602978565,
-        "risingShare": 100.0,
-        "pe": 27.158121,
-        "roe": 9.9029996,
-        "de": 0.82777,
-        "stockReturn": -11.776532726034183,
-        "vol20": 496482.55,
-        "vol6m": 1070683.2063492064,
-        "marketReturn": 9.594521323205175,
-        "sectorReturn": -11.50582187405844
-      },
-      "quarters": [
-        {
-          "q": "2026-09-30",
-          "revenue": 3669.0,
-          "pat": 168.0,
-          "margin": 8.149359498500953,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-06-30",
-          "revenue": 2387.0,
-          "pat": 155.0,
-          "margin": 8.881441139505656,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-03-31",
-          "revenue": 2205.0,
-          "pat": 137.0,
-          "margin": 9.795918367346939,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-12-31",
-          "revenue": 2318.0,
-          "pat": 133.0,
-          "margin": 8.843830888697154,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-06-30",
-          "revenue": 1675.0,
-          "pat": 43.0,
-          "margin": 4.835820895522388,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-03-31",
-          "revenue": null,
-          "pat": null,
-          "margin": null,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        }
-      ],
-      "market": {
-        "stockReturn": -11.776532726034183,
-        "vol20": 496482.55,
-        "vol6m": 1070683.2063492064,
-        "price": 443.5,
-        "change1d": -1.5756782084651255,
-        "marketTime": "2026-12-11T00:00:00+05:30"
-      },
-      "sector": "Basic Materials",
-      "companyName": "AARTI INDUSTRIES LTD",
-      "currency": "INR",
-      "source": "Yahoo Finance (unofficial secondary feed)",
-      "sourceUrl": "https://finance.yahoo.com/quote/AARTIIND.NS/",
-      "asOf": "2026-12-12T18:46:14.829219+00:00",
-      "errors": []
-    },
-    "NSE:AGI": {
-      "inputs": {
-        "revenueGrowth": -4.682546607335015,
-        "profitGrowth": -25.154755205402356,
-        "marginChange": -0.15161424935239687,
-        "risingShare": 25.0,
-        "pe": 11.557512,
-        "roe": 14.865999999999998,
-        "de": 0.17004999999999998,
-        "stockReturn": -19.25762599704022,
-        "vol20": 60340.3,
-        "vol6m": 142833.00793650793,
-        "marketReturn": 9.594521323205175,
-        "sectorReturn": 3.3302911142756075
-      },
-      "quarters": [
-        {
-          "q": "2026-09-30",
-          "revenue": 655.46,
-          "pat": 66.5,
-          "margin": 14.588228114606535,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-06-30",
-          "revenue": 785.27,
-          "pat": 99.35,
-          "margin": 16.57646414608988,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-03-31",
-          "revenue": 742.39,
-          "pat": 115.38,
-          "margin": 14.648634814585327,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-12-31",
-          "revenue": 633.69,
-          "pat": 71.45,
-          "margin": 16.815793211191593,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-06-30",
-          "revenue": 687.66,
-          "pat": 88.85,
-          "margin": 14.739842363958932,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        }
-      ],
-      "market": {
-        "stockReturn": -19.25762599704022,
-        "vol20": 60340.3,
-        "vol6m": 142833.00793650793,
-        "price": 627.0499877929688,
-        "change1d": 0.5129457934218484,
-        "marketTime": "2026-12-11T00:00:00+05:30"
-      },
-      "sector": "Consumer Cyclical",
-      "companyName": "AGI GREENPAC LIMITED",
-      "currency": "INR",
-      "source": "Yahoo Finance (unofficial secondary feed)",
-      "sourceUrl": "https://finance.yahoo.com/quote/AGI.NS/",
-      "asOf": "2026-12-12T18:46:15.092694+00:00",
+      "asOf": "2026-12-12T18:50:51.691334+00:00",
       "errors": []
     },
     "NSE:GHCL": {
@@ -4916,7 +4762,161 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/GHCL.NS/",
-      "asOf": "2026-12-12T18:46:15.099935+00:00",
+      "asOf": "2026-12-12T18:50:52.561416+00:00",
+      "errors": []
+    },
+    "NSE:AGI": {
+      "inputs": {
+        "revenueGrowth": -4.682546607335015,
+        "profitGrowth": -25.154755205402356,
+        "marginChange": -0.15161424935239687,
+        "risingShare": 25.0,
+        "pe": 11.557512,
+        "roe": 14.865999999999998,
+        "de": 0.17004999999999998,
+        "stockReturn": -19.25762599704022,
+        "vol20": 60340.3,
+        "vol6m": 142833.00793650793,
+        "marketReturn": 9.594521323205175,
+        "sectorReturn": 3.3302911142756075
+      },
+      "quarters": [
+        {
+          "q": "2026-09-30",
+          "revenue": 655.46,
+          "pat": 66.5,
+          "margin": 14.588228114606535,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-06-30",
+          "revenue": 785.27,
+          "pat": 99.35,
+          "margin": 16.57646414608988,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-03-31",
+          "revenue": 742.39,
+          "pat": 115.38,
+          "margin": 14.648634814585327,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-12-31",
+          "revenue": 633.69,
+          "pat": 71.45,
+          "margin": 16.815793211191593,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-06-30",
+          "revenue": 687.66,
+          "pat": 88.85,
+          "margin": 14.739842363958932,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        }
+      ],
+      "market": {
+        "stockReturn": -19.25762599704022,
+        "vol20": 60340.3,
+        "vol6m": 142833.00793650793,
+        "price": 627.0499877929688,
+        "change1d": 0.5129457934218484,
+        "marketTime": "2026-12-11T00:00:00+05:30"
+      },
+      "sector": "Consumer Cyclical",
+      "companyName": "AGI GREENPAC LIMITED",
+      "currency": "INR",
+      "source": "Yahoo Finance (unofficial secondary feed)",
+      "sourceUrl": "https://finance.yahoo.com/quote/AGI.NS/",
+      "asOf": "2026-12-12T18:50:52.651706+00:00",
+      "errors": []
+    },
+    "NSE:AARTIIND": {
+      "inputs": {
+        "revenueGrowth": 119.04477611940298,
+        "profitGrowth": 290.6976744186046,
+        "marginChange": 3.313538602978565,
+        "risingShare": 100.0,
+        "pe": 27.158121,
+        "roe": 9.9029996,
+        "de": 0.82777,
+        "stockReturn": -11.776532726034183,
+        "vol20": 496482.55,
+        "vol6m": 1070683.2063492064,
+        "marketReturn": 9.594521323205175,
+        "sectorReturn": -11.50582187405844
+      },
+      "quarters": [
+        {
+          "q": "2026-09-30",
+          "revenue": 3669.0,
+          "pat": 168.0,
+          "margin": 8.149359498500953,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-06-30",
+          "revenue": 2387.0,
+          "pat": 155.0,
+          "margin": 8.881441139505656,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-03-31",
+          "revenue": 2205.0,
+          "pat": 137.0,
+          "margin": 9.795918367346939,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-12-31",
+          "revenue": 2318.0,
+          "pat": 133.0,
+          "margin": 8.843830888697154,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-06-30",
+          "revenue": 1675.0,
+          "pat": 43.0,
+          "margin": 4.835820895522388,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-03-31",
+          "revenue": null,
+          "pat": null,
+          "margin": null,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        }
+      ],
+      "market": {
+        "stockReturn": -11.776532726034183,
+        "vol20": 496482.55,
+        "vol6m": 1070683.2063492064,
+        "price": 443.5,
+        "change1d": -1.5756782084651255,
+        "marketTime": "2026-12-11T00:00:00+05:30"
+      },
+      "sector": "Basic Materials",
+      "companyName": "AARTI INDUSTRIES LTD",
+      "currency": "INR",
+      "source": "Yahoo Finance (unofficial secondary feed)",
+      "sourceUrl": "https://finance.yahoo.com/quote/AARTIIND.NS/",
+      "asOf": "2026-12-12T18:50:52.736944+00:00",
       "errors": []
     },
     "NSE:GRAPHITE": {
@@ -4989,80 +4989,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/GRAPHITE.NS/",
-      "asOf": "2026-12-12T18:46:15.292706+00:00",
-      "errors": []
-    },
-    "NSE:IREDA": {
-      "inputs": {
-        "revenueGrowth": 21.099644571927413,
-        "profitGrowth": 123.64711600777704,
-        "marginChange": 3.8649581374860063,
-        "risingShare": 50.0,
-        "pe": 16.961206,
-        "roe": 14.441,
-        "de": 5.65121,
-        "stockReturn": 5.896955598094178,
-        "vol20": 15260907.7,
-        "vol6m": 6930483.063492063,
-        "marketReturn": 9.594521323205175,
-        "sectorReturn": 13.694404829483586
-      },
-      "quarters": [
-        {
-          "q": "2026-09-30",
-          "revenue": 2330.49,
-          "pat": 552.14,
-          "margin": 38.26405605688074,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-06-30",
-          "revenue": 2236.26,
-          "pat": 338.53,
-          "margin": 37.34360047579441,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-03-31",
-          "revenue": 2150.85,
-          "pat": 492.63,
-          "margin": 39.42906292860962,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-12-31",
-          "revenue": 2121.38,
-          "pat": 585.16,
-          "margin": 38.4867397637387,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-06-30",
-          "revenue": 1924.44,
-          "pat": 246.88,
-          "margin": 34.399097919394734,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        }
-      ],
-      "market": {
-        "stockReturn": 5.896955598094178,
-        "vol20": 15260907.7,
-        "vol6m": 6930483.063492063,
-        "price": 118.02999877929688,
-        "change1d": -2.033536279359438,
-        "marketTime": "2026-12-11T00:00:00+05:30"
-      },
-      "sector": "Financial Services",
-      "companyName": "INDIAN RENEWABLE ENERGY",
-      "currency": "INR",
-      "source": "Yahoo Finance (unofficial secondary feed)",
-      "sourceUrl": "https://finance.yahoo.com/quote/IREDA.NS/",
-      "asOf": "2026-12-12T18:46:15.657990+00:00",
+      "asOf": "2026-12-12T18:50:53.497725+00:00",
       "errors": []
     },
     "NSE:HBLENGINE": {
@@ -5143,7 +5070,80 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/HBLENGINE.NS/",
-      "asOf": "2026-12-12T18:46:15.760126+00:00",
+      "asOf": "2026-12-12T18:50:53.546652+00:00",
+      "errors": []
+    },
+    "NSE:IREDA": {
+      "inputs": {
+        "revenueGrowth": 21.099644571927413,
+        "profitGrowth": 123.64711600777704,
+        "marginChange": 3.8649581374860063,
+        "risingShare": 50.0,
+        "pe": 16.961206,
+        "roe": 14.441,
+        "de": 5.65121,
+        "stockReturn": 5.896955598094178,
+        "vol20": 15260907.7,
+        "vol6m": 6930483.063492063,
+        "marketReturn": 9.594521323205175,
+        "sectorReturn": 13.694404829483586
+      },
+      "quarters": [
+        {
+          "q": "2026-09-30",
+          "revenue": 2330.49,
+          "pat": 552.14,
+          "margin": 38.26405605688074,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-06-30",
+          "revenue": 2236.26,
+          "pat": 338.53,
+          "margin": 37.34360047579441,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-03-31",
+          "revenue": 2150.85,
+          "pat": 492.63,
+          "margin": 39.42906292860962,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-12-31",
+          "revenue": 2121.38,
+          "pat": 585.16,
+          "margin": 38.4867397637387,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-06-30",
+          "revenue": 1924.44,
+          "pat": 246.88,
+          "margin": 34.399097919394734,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        }
+      ],
+      "market": {
+        "stockReturn": 5.896955598094178,
+        "vol20": 15260907.7,
+        "vol6m": 6930483.063492063,
+        "price": 118.02999877929688,
+        "change1d": -2.033536279359438,
+        "marketTime": "2026-12-11T00:00:00+05:30"
+      },
+      "sector": "Financial Services",
+      "companyName": "INDIAN RENEWABLE ENERGY",
+      "currency": "INR",
+      "source": "Yahoo Finance (unofficial secondary feed)",
+      "sourceUrl": "https://finance.yahoo.com/quote/IREDA.NS/",
+      "asOf": "2026-12-12T18:50:53.651832+00:00",
       "errors": []
     },
     "NSE:JIOFIN": {
@@ -5216,7 +5216,86 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/JIOFIN.NS/",
-      "asOf": "2026-12-12T18:46:15.884504+00:00",
+      "asOf": "2026-12-12T18:50:54.482775+00:00",
+      "errors": []
+    },
+    "NSE:JSWINFRA": {
+      "inputs": {
+        "marginChange": -2.0452823228043684,
+        "risingShare": 25.0,
+        "pe": 49.107143,
+        "roe": 9.8780006,
+        "de": 0.44645,
+        "stockReturn": -0.045178884483243476,
+        "vol20": 2543075.8,
+        "vol6m": 3637363.261904762,
+        "marketReturn": 9.594521323205175,
+        "sectorReturn": 2.525143624071613
+      },
+      "quarters": [
+        {
+          "q": "2026-09-30",
+          "revenue": 1480.92,
+          "pat": 317.92,
+          "margin": 33.71890446479215,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-06-30",
+          "revenue": 1444.83,
+          "pat": 346.63,
+          "margin": 35.162614286801904,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-03-31",
+          "revenue": 1522.34,
+          "pat": 418.29,
+          "margin": 40.13755140113246,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-12-31",
+          "revenue": 1349.66,
+          "pat": 359.1,
+          "margin": 35.54376657824933,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-09-30",
+          "revenue": null,
+          "pat": null,
+          "margin": null,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-06-30",
+          "revenue": 1223.85,
+          "pat": 384.68,
+          "margin": 35.76418678759652,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        }
+      ],
+      "market": {
+        "stockReturn": -0.045178884483243476,
+        "vol20": 2543075.8,
+        "vol6m": 3637363.261904762,
+        "price": 331.8500061035156,
+        "change1d": 0.8356122604066485,
+        "marketTime": "2026-12-11T00:00:00+05:30"
+      },
+      "sector": "Industrials",
+      "companyName": "JSW INFRASTRUCTURE LTD",
+      "currency": "INR",
+      "source": "Yahoo Finance (unofficial secondary feed)",
+      "sourceUrl": "https://finance.yahoo.com/quote/JSWINFRA.NS/",
+      "asOf": "2026-12-12T18:50:54.528815+00:00",
       "errors": []
     },
     "NSE:LXCHEM": {
@@ -5297,86 +5376,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/LXCHEM.NS/",
-      "asOf": "2026-12-12T18:46:16.181365+00:00",
-      "errors": []
-    },
-    "NSE:JSWINFRA": {
-      "inputs": {
-        "marginChange": -2.0452823228043684,
-        "risingShare": 25.0,
-        "pe": 49.107143,
-        "roe": 9.8780006,
-        "de": 0.44645,
-        "stockReturn": -0.045178884483243476,
-        "vol20": 2543075.8,
-        "vol6m": 3637363.261904762,
-        "marketReturn": 9.594521323205175,
-        "sectorReturn": 2.525143624071613
-      },
-      "quarters": [
-        {
-          "q": "2026-09-30",
-          "revenue": 1480.92,
-          "pat": 317.92,
-          "margin": 33.71890446479215,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-06-30",
-          "revenue": 1444.83,
-          "pat": 346.63,
-          "margin": 35.162614286801904,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-03-31",
-          "revenue": 1522.34,
-          "pat": 418.29,
-          "margin": 40.13755140113246,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-12-31",
-          "revenue": 1349.66,
-          "pat": 359.1,
-          "margin": 35.54376657824933,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-09-30",
-          "revenue": null,
-          "pat": null,
-          "margin": null,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-06-30",
-          "revenue": 1223.85,
-          "pat": 384.68,
-          "margin": 35.76418678759652,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        }
-      ],
-      "market": {
-        "stockReturn": -0.045178884483243476,
-        "vol20": 2543075.8,
-        "vol6m": 3637363.261904762,
-        "price": 331.8500061035156,
-        "change1d": 0.8356122604066485,
-        "marketTime": "2026-12-11T00:00:00+05:30"
-      },
-      "sector": "Industrials",
-      "companyName": "JSW INFRASTRUCTURE LTD",
-      "currency": "INR",
-      "source": "Yahoo Finance (unofficial secondary feed)",
-      "sourceUrl": "https://finance.yahoo.com/quote/JSWINFRA.NS/",
-      "asOf": "2026-12-12T18:46:16.200701+00:00",
+      "asOf": "2026-12-12T18:50:54.627480+00:00",
       "errors": []
     },
     "NSE:MANINDS": {
@@ -5449,7 +5449,80 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/MANINDS.NS/",
-      "asOf": "2026-12-12T18:46:16.445372+00:00",
+      "asOf": "2026-12-12T18:50:55.309863+00:00",
+      "errors": []
+    },
+    "NSE:POWERGRID": {
+      "inputs": {
+        "revenueGrowth": 5.5375832200510455,
+        "profitGrowth": 6.488770389304177,
+        "marginChange": 1.4813878042811837,
+        "risingShare": 75.0,
+        "pe": 14.879485,
+        "roe": 15.748999999999999,
+        "de": 1.4580199999999999,
+        "stockReturn": 1.0479248518249218,
+        "vol20": 11441145.1,
+        "vol6m": 9862055.888888888,
+        "marketReturn": 9.594521323205175,
+        "sectorReturn": -3.652587547744368
+      },
+      "quarters": [
+        {
+          "q": "2026-09-30",
+          "revenue": 11816.22,
+          "pat": 3866.16,
+          "margin": 55.21621973863046,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-06-30",
+          "revenue": 11496.72,
+          "pat": 3598.42,
+          "margin": 55.73763647370728,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2026-03-31",
+          "revenue": 11665.61,
+          "pat": 4546.33,
+          "margin": 49.47002342783618,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-12-31",
+          "revenue": 12395.09,
+          "pat": 4184.96,
+          "margin": 58.66451957993044,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        },
+        {
+          "q": "2025-06-30",
+          "revenue": 11196.22,
+          "pat": 3630.58,
+          "margin": 53.73483193434927,
+          "cfo": null,
+          "note": "Yahoo Finance quarterly statements; secondary feed"
+        }
+      ],
+      "market": {
+        "stockReturn": 1.0479248518249218,
+        "vol20": 11441145.1,
+        "vol6m": 9862055.888888888,
+        "price": 265.45001220703125,
+        "change1d": 0.5873506428176967,
+        "marketTime": "2026-12-11T00:00:00+05:30"
+      },
+      "sector": "Utilities",
+      "companyName": "POWER GRID CORP. LTD.",
+      "currency": "INR",
+      "source": "Yahoo Finance (unofficial secondary feed)",
+      "sourceUrl": "https://finance.yahoo.com/quote/POWERGRID.NS/",
+      "asOf": "2026-12-12T18:50:55.533748+00:00",
       "errors": []
     },
     "NSE:NMDC": {
@@ -5527,80 +5600,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/NMDC.NS/",
-      "asOf": "2026-12-12T18:46:16.785559+00:00",
-      "errors": []
-    },
-    "NSE:POWERGRID": {
-      "inputs": {
-        "revenueGrowth": 5.5375832200510455,
-        "profitGrowth": 6.488770389304177,
-        "marginChange": 1.4813878042811837,
-        "risingShare": 75.0,
-        "pe": 14.879485,
-        "roe": 15.748999999999999,
-        "de": 1.4580199999999999,
-        "stockReturn": 1.0479248518249218,
-        "vol20": 11441145.1,
-        "vol6m": 9862055.888888888,
-        "marketReturn": 9.594521323205175,
-        "sectorReturn": -3.652587547744368
-      },
-      "quarters": [
-        {
-          "q": "2026-09-30",
-          "revenue": 11816.22,
-          "pat": 3866.16,
-          "margin": 55.21621973863046,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-06-30",
-          "revenue": 11496.72,
-          "pat": 3598.42,
-          "margin": 55.73763647370728,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2026-03-31",
-          "revenue": 11665.61,
-          "pat": 4546.33,
-          "margin": 49.47002342783618,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-12-31",
-          "revenue": 12395.09,
-          "pat": 4184.96,
-          "margin": 58.66451957993044,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        },
-        {
-          "q": "2025-06-30",
-          "revenue": 11196.22,
-          "pat": 3630.58,
-          "margin": 53.73483193434927,
-          "cfo": null,
-          "note": "Yahoo Finance quarterly statements; secondary feed"
-        }
-      ],
-      "market": {
-        "stockReturn": 1.0479248518249218,
-        "vol20": 11441145.1,
-        "vol6m": 9862055.888888888,
-        "price": 265.45001220703125,
-        "change1d": 0.5873506428176967,
-        "marketTime": "2026-12-11T00:00:00+05:30"
-      },
-      "sector": "Utilities",
-      "companyName": "POWER GRID CORP. LTD.",
-      "currency": "INR",
-      "source": "Yahoo Finance (unofficial secondary feed)",
-      "sourceUrl": "https://finance.yahoo.com/quote/POWERGRID.NS/",
-      "asOf": "2026-12-12T18:46:16.919596+00:00",
+      "asOf": "2026-12-12T18:50:55.671866+00:00",
       "errors": []
     },
     "NSE:RCF": {
@@ -5681,7 +5681,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/RCF.NS/",
-      "asOf": "2026-12-12T18:46:17.140329+00:00",
+      "asOf": "2026-12-12T18:50:56.267173+00:00",
       "errors": []
     },
     "NSE:SHYAMMETL": {
@@ -5754,7 +5754,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/SHYAMMETL.NS/",
-      "asOf": "2026-12-12T18:46:17.372545+00:00",
+      "asOf": "2026-12-12T18:50:56.579089+00:00",
       "errors": []
     },
     "NSE:SEQUENT": {
@@ -5768,7 +5768,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/SEQUENT.NS/",
-      "asOf": "2026-12-12T18:46:17.542223+00:00",
+      "asOf": "2026-12-12T18:50:56.986877+00:00",
       "errors": []
     },
     "NSE:SIGNATURE": {
@@ -5841,7 +5841,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/SIGNATURE.NS/",
-      "asOf": "2026-12-12T18:46:17.589349+00:00",
+      "asOf": "2026-12-12T18:50:57.163193+00:00",
       "errors": []
     },
     "NSE:TRENT": {
@@ -5914,7 +5914,7 @@
       "currency": "INR",
       "source": "Yahoo Finance (unofficial secondary feed)",
       "sourceUrl": "https://finance.yahoo.com/quote/TRENT.NS/",
-      "asOf": "2026-12-12T18:46:18.007873+00:00",
+      "asOf": "2026-12-12T18:50:57.416788+00:00",
       "errors": []
     }
   },
