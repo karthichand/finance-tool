@@ -104,12 +104,57 @@ async function refreshResearch(){
  }catch(e){if(el)el.textContent="Research snapshot unavailable: "+e.message;status("Automated research not refreshed: "+e.message,"error");}
  finally{if(btn)btn.disabled=false;}
 }
+
+// NSE public-report CSV import. The user downloads reports from NSE's own UI;
+ // the browser parses them locally without scraping NSE or using an unofficial feed.
+function csvRows(text){
+ const rows=[];let row=[],cell="",quoted=false;
+ for(let i=0;i<text.length;i++){const ch=text[i];if(ch==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++;}else quoted=!quoted;}
+ else if(ch===","&&!quoted){row.push(cell);cell="";}
+ else if((ch==="\n"||ch==="\r")&&!quoted){if(ch==="\r"&&text[i+1]==="\n")i++;row.push(cell);if(row.some(v=>String(v).trim()))rows.push(row);row=[];cell="";}
+ else cell+=ch;}
+ row.push(cell);if(row.some(v=>String(v).trim()))rows.push(row);return rows;
+}
+function nseDate(v){const x=String(v||"").trim();if(!x)return null;let d=new Date(x);if(!Number.isNaN(d.getTime()))return d.toISOString().slice(0,10);const m=x.match(/^(\d{1,2})[-/ ]([A-Za-z]{3})[-/ ](\d{4})$/);if(m){d=new Date(m[2]+" "+m[1]+", "+m[3]);if(!Number.isNaN(d.getTime()))return d.toISOString().slice(0,10);}return null;}
+function importNseFiles(files){
+ const records=new Map();let parsedFiles=0,skippedRows=0;
+ const val=(row,idx)=>idx>=0?String(row[idx]??"").trim():"";
+ files.forEach(file=>{
+  const rows=csvRows(file.text);let hi=-1,ix={};
+  for(let i=0;i<Math.min(rows.length,30);i++){const h=rows[i].map(x=>String(x).trim().toUpperCase().replace(/[^A-Z0-9]/g,""));const find=names=>h.findIndex(x=>names.includes(x));
+   const symbol=find(["SYMBOL","CHSYMBOL","TCKRSYMB","SECURITY"]);const close=find(["CLOSE","CLOSEPRICE","CLSPRIC","CLOSEPRIC"]);
+   if(symbol>=0&&close>=0){hi=i;ix={symbol,series:find(["SERIES","SCTYSRS"]),date:find(["TIMESTAMP","DATE","TRADDT","DATE1"]),close,volume:find(["TTLTRDQNTY","TOTTRDQTY","TOTALTRADEDQUANTITY","VOLUME","TTLTRADGVOL"]),delivery:find(["DELIVQTY","DELIVERABLEQTY","DELIVERYQUANTITY"]),deliveryPct:find(["DELIVPER","DELIVERABLEPERCENTAGE","DELIVERY"])};break;}
+  }
+  if(hi<0){skippedRows++;return;}parsedFiles++;
+  rows.slice(hi+1).forEach(row=>{
+   const symbol=val(row,ix.symbol).toUpperCase();if(!symbol||!db.symbols.includes("NSE:"+symbol)){skippedRows++;return;}
+   const series=val(row,ix.series).toUpperCase();if(series&&series!=="EQ")return;
+   const date=nseDate(val(row,ix.date));const close=Number(val(row,ix.close).replace(/,/g,""));const volume=Number(val(row,ix.volume).replace(/,/g,""));
+   if(!date||!Number.isFinite(close)||close<=0||!Number.isFinite(volume)){skippedRows++;return;}
+   const key="NSE:"+symbol;if(!records.has(key))records.set(key,[]);
+   const delivery=Number(val(row,ix.delivery).replace(/,/g,""));const deliveryPct=Number(val(row,ix.deliveryPct).replace(/,/g,"").replace("%",""));
+   records.get(key).push({date,close,volume,delivery:Number.isFinite(delivery)&&delivery>0?delivery:null,deliveryPct:Number.isFinite(deliveryPct)&&deliveryPct>0?deliveryPct:null});
+  });
+ });
+ let updated=0,totalDays=0;
+ records.forEach((arr,id)=>{
+  const byDate=new Map(arr.map(x=>[x.date,x]));const data=[...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date));if(!data.length)return;
+  const latest=data[data.length-1],old=data[Math.max(0,data.length-64)],vol20=data.slice(-20).map(x=>x.volume),volAll=data.map(x=>x.volume);
+  const inputs={stockReturn:old.close?((latest.close/old.close)-1)*100:null,vol20:vol20.reduce((a,b)=>a+b,0)/vol20.length,vol6m:volAll.reduce((a,b)=>a+b,0)/volAll.length};
+  if(latest.deliveryPct!==null)inputs.delivery=latest.deliveryPct;else if(latest.delivery!==null&&latest.volume)inputs.delivery=latest.delivery/latest.volume*100;
+  const c=company(id);c.autoResearch={...(c.autoResearch||{}),inputs:{...(c.autoResearch?.inputs||{}),...inputs},market:{price:latest.close,marketTime:latest.date},source:"NSE India official downloaded CSV report",sourceUrl:"https://www.nseindia.com/all-reports",asOf:latest.date,historyCount:data.length,history:data};
+  updated++;totalDays+=data.length;
+ });
+ if(updated){db.researchMeta={provider:"NSE India official downloaded CSV reports",importedAt:new Date().toISOString(),companies:updated,rows:totalDays};persist();render();}
+ return {updated,parsedFiles,skippedRows,totalDays};
+}
+
 function selfTest(){const cases=[["SUBROS\nLT\nRVNL\nPRAJ\nHEG",5],["| NSE:ACLGATI |\n| NSE:ADANIENT |",2],["Symbol,Company\nNSE:LT,Large Cap",1],["1. SUBROS\n2) RVNL",2]];return cases.every(([s,n])=>parseSymbols(s).length===n);}
 document.addEventListener("click",e=>{
  const tab=e.target.closest("[data-tab]");if(tab){setTab(tab.dataset.tab);return;}
  const b=e.target.closest("[data-action]");if(!b)return;
  const act=b.dataset.action;
- if(act==="refresh-research"){refreshResearch();return;}
+ if(act==="import-nse-csv"){$("nseCsvFiles").click();return;}
  if(act==="add-symbols"){addSymbols($("symbolsInput").value);return;}
  if(act==="load-defaults"){db.symbols=[...new Set([...db.symbols,...DEFAULTS.map(cleanId)])];DEFAULTS.forEach(company);if(!selected)selected="NSE:SUBROS";persist();render();status("Starter list loaded. "+db.symbols.length+" symbols in watchlist.","success");return;}
  if(act==="select-stock"){selected=b.dataset.symbol;render();return;}
@@ -124,6 +169,7 @@ document.addEventListener("click",e=>{
  if(act==="reset"){if(confirm("Clear all V4 research saved in this browser and reload the starter list?")){localStorage.removeItem(KEY);db={symbols:DEFAULTS.map(cleanId),companies:{}};selected=db.symbols[0];persist();render();status("Browser research data reset. Starter list restored.","success");}return;}
  if(act==="remove-all"){if(confirm("Remove all symbols from the visible watchlist? Saved company research remains in the browser.")){db.symbols=[];selected=null;persist();render();status("Watchlist cleared. Use the importer to add symbols.","success");}return;}
 });
+$("nseCsvFiles").addEventListener("change",async e=>{const files=[...e.target.files];if(!files.length)return;try{const loaded=await Promise.all(files.map(async file=>({name:file.name,text:await file.text()})));const result=importNseFiles(loaded);if(result.updated)status("Imported official NSE CSV data for "+result.updated+" companies across "+result.totalDays+" daily records. Files parsed: "+result.parsedFiles+".","success");else status("No matching NSE equity rows found. Download the NSE security-wise price-volume CSV or UDiFF bhavcopy and try again.","error");}catch(err){status("NSE CSV import failed: "+err.message,"error");}e.target.value="";});
 $("restoreFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const d=JSON.parse(await file.text());if(!Array.isArray(d.symbols)||!d.companies||typeof d.companies!=="object")throw Error("This is not a V4 backup.");d.symbols=[...new Set(d.symbols.map(cleanId).filter(Boolean))];db=d;selected=db.symbols[0]||null;persist();render();status("Backup restored successfully.","success");}catch(err){status("Backup could not be restored: "+err.message,"error");}e.target.value="";});
 $("watchSearch").addEventListener("input",()=>{const q=$("watchSearch").value.toUpperCase();document.querySelectorAll(".stock").forEach(el=>el.hidden=!el.dataset.symbol.includes(q));});
 $("addSingle").addEventListener("click",()=>{addSymbols($("singleSymbol").value);$("singleSymbol").value="";});
@@ -131,6 +177,5 @@ $("singleSymbol").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDe
 window.addEventListener("error",e=>status("Application error: "+(e.message||"unknown JavaScript error"),"error"));
 window.addEventListener("unhandledrejection",e=>status("Application error: "+(e.reason?.message||String(e.reason)),"error"));
 render();setTab("overview");
-refreshResearch();
 status(selfTest()?"Application ready. Import checks passed; paste symbols and select Add symbols.":"Application loaded, but importer self-check failed. Please report this message.","success");
 })();
