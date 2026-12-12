@@ -92,8 +92,8 @@ function marketMetrics(id){
  var latest=n?hist[n-1]:null,old=n>=63?hist[n-63]:null;
  var avg=function(arr){return arr.length?arr.reduce(function(a,b){return a+b;},0)/arr.length:null;};
  var vols=hist.map(function(x){return num(x.volume);}).filter(function(x){return x!==null;});
- var v20=avg(vols.slice(-20)),v126=avg(vols.slice(-126));
- var d3=latest&&old&&old.close?((latest.close/old.close)-1)*100:null;
+ var v20=avg(vols.slice(-20)),v126=hist.length>=100?avg(vols.slice(-126)):null;
+ var d3=num(m.stockReturn3m)!==null?num(m.stockReturn3m):(latest&&old&&old.close?((latest.close/old.close)-1)*100:null);
  var prev=n>=2?hist[n-2]:null,day=latest&&prev&&prev.close?((latest.close/prev.close)-1)*100:null;
  var del=latest?num(latest.deliveryPct):null;
  return {history:hist,latest:latest,day:day,threeMonth:d3,vol20:v20,vol6m:v126,delivery:del,market:m};
@@ -152,7 +152,7 @@ function makeField(k,label,type,value){
 }
 function renderFields(){
  var c=company(),i=c.inputs;
- $("fundamentalFields").innerHTML=fieldDefs.filter(function(x){return x[0]!=="rating"&&x[0]!=="outlook"&&x[0]!=="marketReturn"&&x[0]!=="sectorReturn";}).map(function(x){return makeField(x[0],x[1],x[2],i[x[0]]);}).join("");
+ $("fundamentalFields").innerHTML=fieldDefs.filter(function(x){return x[0]!=="rating"&&x[0]!=="outlook"&&x[0]!=="marketReturn"&&x[0]!=="sectorReturn"&&x[0]!=="strategyScore";}).map(function(x){return makeField(x[0],x[1],x[2],i[x[0]]);}).join("");
  $("qualityFields").innerHTML=[makeField("rating","Long-term credit rating","select",i.rating),makeField("outlook","Rating outlook","select",i.outlook||"Stable"),makeField("strategyScore","Management / strategy outlook (0–100)","number",i.strategyScore)].join("");
  $("marketFields").innerHTML=marketDefs.map(function(x){var v=i[x[0]];if(x[0]==="stockReturn"&&v===undefined)v=marketMetrics(selected).threeMonth;return makeField(x[0],x[1],"number",v);}).join("");
 }
@@ -268,10 +268,12 @@ async function refreshOne(id,key){
  if(!history.length)throw new Error("No valid OHLCV rows for "+id+". Confirm the exchange symbol.");
  var c=company(id),map={};c.history.forEach(function(r){map[r.date]=r;});history.forEach(function(r){map[r.date]=Object.assign({},map[r.date]||{},r);});
  c.history=Object.keys(map).map(function(k){return map[k];}).sort(function(a,b){return a.date.localeCompare(b.date);}).slice(-1500);
+ var adjustedReturn=null;
  if(key){
   try{var dp=await apiGet("/v1/delivery/"+encodeURIComponent(ex)+"/"+encodeURIComponent(sym)+"?from="+from+"&to="+to,key),ds=rowsFromApi(dp);ds.forEach(function(r){var d=String(r.date||"").slice(0,10),pct=num(r.delivery_pct);if(pct!==null){var row=c.history.find(function(x){return x.date===d;});if(row)row.deliveryPct=pct;}});}catch(e){if(!/401|unauthor|invalid|key|required/i.test(e.message))throw e;}
+  try{var ap=await apiGet("/v1/adjusted/"+encodeURIComponent(ex)+"/"+encodeURIComponent(sym)+"?from="+from+"&to="+to,key),ar=rowsFromApi(ap).map(function(r){return {date:String(r.date||"").slice(0,10),close:num(r.adj_close??r.adjusted_close)};}).filter(function(r){return /^\d{4}-\d{2}-\d{2}$/.test(r.date)&&r.close!==null&&r.close>0;}).sort(function(a,b){return a.date.localeCompare(b.date);});if(ar.length>=63){var al=ar[ar.length-1],ao=ar[ar.length-63];if(ao.close)adjustedReturn=(al.close/ao.close-1)*100;}}catch(e){if(!/401|unauthor|invalid|key|required/i.test(e.message))throw e;}
  }
- var latest=c.history[c.history.length-1];c.market={source:"TejHQ official exchange EOD API",asOf:latest.date,price:latest.close};
+ var latest=c.history[c.history.length-1];c.market={source:"TejHQ official exchange EOD API",asOf:latest.date,price:latest.close,stockReturn3m:adjustedReturn};
  return {symbol:id,rows:history.length,date:latest.date};
 }
 async function refreshSymbols(ids){
