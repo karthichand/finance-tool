@@ -38,14 +38,14 @@ let db=safeLoad(),selected=db.symbols[0]||"NSE:SUBROS",activeTab="overview";
 function company(id=selected){if(!id)return blank();if(!db.companies[id])db.companies[id]=blank();let c=db.companies[id];if(!c.inputs)c.inputs={};if(!Array.isArray(c.quarters))c.quarters=blank().quarters;if(!Array.isArray(c.evidence))c.evidence=[];return c;}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));return true;}catch(e){status("Could not save in this browser: "+e.message);return false;}}
 function status(s,kind="info"){const el=$("importStatus");if(el){el.textContent=s;el.dataset.kind=kind;}}
-function num(k,id=selected){const v=company(id).inputs[k];return v===""||v===undefined||v===null?null:Number(v);}
+function num(k,id=selected){const c=company(id),v=c.inputs[k];if(v!==""&&v!==undefined&&v!==null&&Number.isFinite(Number(v)))return Number(v);const av=c.autoResearch?.inputs?.[k];return av===undefined||av===null||!Number.isFinite(Number(av))?null:Number(av);}
 const weights={Growth:.35,Value:.20,Trend:.20,Volume:.10,Rating:.15};
 const ratingMap={"AAA":100,"AA+":95,"AA":90,"AA-":84,"A+":76,"A":68,"A-":60,"BBB+":50,"BBB":42,"BBB-":34,"BB":20,"B":8,"UNRATED":45};
 const clamp=x=>Math.max(0,Math.min(100,x));
 function score(id=selected){
  const c=company(id),i=c.inputs,n=k=>num(k,id),s={},a={};
  // Derive growth inputs from the eight-quarter table when the user has not supplied explicit growth metrics.
- const q=c.quarters.map(r=>({revenue:Number(r.revenue),pat:Number(r.pat),margin:Number(r.margin)}));
+ const manualHas=c.quarters.some(r=>r.q||r.revenue!==""||r.pat!==""||r.margin!=="");const sourceQuarters=manualHas?c.quarters:(c.autoResearch?.quarters||c.quarters);const q=sourceQuarters.map(r=>({revenue:Number(r.revenue),pat:Number(r.pat),margin:Number(r.margin)}));
  const valid=(x,k)=>Number.isFinite(x[k]);
  const qRev=q[0]&&q[4]&&valid(q[0],"revenue")&&valid(q[4],"revenue")&&q[4].revenue!==0?((q[0].revenue/q[4].revenue)-1)*100:null;
  const qPat=q[0]&&q[4]&&valid(q[0],"pat")&&valid(q[4],"pat")&&q[4].pat!==0?((q[0].pat/q[4].pat)-1)*100:null;
@@ -63,15 +63,15 @@ function score(id=selected){
  if(a.Trend)s.Trend=clamp(50+2.2*(n("sectorReturn")??0)+1.5*(n("marketReturn")??0)+.8*((n("stockReturn")??n("sectorReturn")??0)-(n("sectorReturn")??0)));
  a.Volume=["vol20","vol6m","delivery"].some(k=>n(k)!==null);
  if(a.Volume){const ratio=n("vol20")!==null&&n("vol6m")?n("vol20")/n("vol6m"):1,dir=(n("stockReturn")??0)>0?1:-1;s.Volume=clamp(50+dir*(ratio-1)*40+.8*((n("delivery")??40)-40));}
- a.Rating=!!i.rating;const base=ratingMap[String(i.rating||"UNRATED").toUpperCase().replace("−","-")]??45;s.Rating=clamp(base+(i.outlook==="Positive"?5:i.outlook==="Negative"?-10:i.outlook==="Watch Negative"?-18:0));
+ a.Rating=!!i.rating;const rating=i.rating||c.autoResearch?.inputs?.rating||"";const outlook=i.outlook||c.autoResearch?.inputs?.outlook||"Stable";const base=ratingMap[String(rating||"UNRATED").toUpperCase().replace("−","-")]??45;s.Rating=clamp(base+(outlook==="Positive"?5:outlook==="Negative"?-10:outlook==="Watch Negative"?-18:0));
  let total=0,coverage=0;Object.entries(weights).forEach(([k,w])=>{total+=(s[k]??50)*w;if(a[k])coverage++;});
  return {scores:s,available:a,total,coverage,confidence:coverage*20,derived:{revenueGrowth:qRev,profitGrowth:qPat,marginChange,risingShare}};
 }
 const recommendation=v=>v>=75?"Strong Buy":v>=62?"Buy":v>=48?"Hold":v>=38?"Reduce":"Sell";
 const numericFields=[["revenueGrowth","Revenue growth YoY (%)"],["profitGrowth","PAT growth YoY (%)"],["risingShare","Quarters with rising PAT (%)"],["marginChange","Operating margin change (pp)"],["pe","Company P/E"],["sectorPe","Sector median P/E"],["roe","ROE (%)"],["de","Debt / equity"],["sectorReturn","Sector 3-month return (%)"],["marketReturn","Nifty 3-month return (%)"],["stockReturn","Stock 3-month return (%)"],["vol20","20-day average volume"],["vol6m","6-month average daily volume"],["delivery","Delivery (%)"]];
-function renderInputs(){const d=company().inputs;$("inputFields").innerHTML=numericFields.map(([k,l])=>'<label class="field">'+esc(l)+'<input type="number" step="any" data-input="'+k+'" value="'+esc(d[k]??"")+'" placeholder="Not entered"></label>').join("")+
+function renderInputs(){const c=company(),d={...(c.autoResearch?.inputs||{}),...c.inputs};$("inputFields").innerHTML=numericFields.map(([k,l])=>'<label class="field">'+esc(l)+'<input type="number" step="any" data-input="'+k+'" value="'+esc(d[k]??"")+'" placeholder="Not entered"></label>').join("")+
 '<label class="field">Long-term credit rating<select data-input="rating"><option value="">Not entered</option>'+["AAA","AA+","AA","AA-","A+","A","A-","BBB+","BBB","BBB-","BB","B","UNRATED"].map(v=>'<option '+(d.rating===v?"selected":"")+'>'+v+'</option>').join("")+'</select></label><label class="field">Rating outlook<select data-input="outlook">'+["Stable","Positive","Negative","Watch Negative"].map(v=>'<option '+((d.outlook||"Stable")===v?"selected":"")+'>'+v+'</option>').join("")+'</select></label>';}
-function renderQuarters(){const q=company().quarters;$("quarterRows").innerHTML=q.map((r,i)=>'<tr><td><input data-quarter="'+i+'" data-field="q" value="'+esc(r.q)+'" placeholder="Q2 FY27"></td><td><input type="number" data-quarter="'+i+'" data-field="revenue" value="'+esc(r.revenue)+'"></td><td><input type="number" data-quarter="'+i+'" data-field="pat" value="'+esc(r.pat)+'"></td><td><input type="number" data-quarter="'+i+'" data-field="margin" value="'+esc(r.margin)+'"></td><td><input type="number" data-quarter="'+i+'" data-field="cfo" value="'+esc(r.cfo)+'"></td><td><input data-quarter="'+i+'" data-field="note" value="'+esc(r.note)+'" placeholder="Source / notes"></td></tr>').join("");}
+function renderQuarters(){const c=company(),manualHas=c.quarters.some(r=>r.q||r.revenue!==""||r.pat!==""||r.margin!==""),q=manualHas?c.quarters:(c.autoResearch?.quarters||c.quarters);$("quarterRows").innerHTML=q.map((r,i)=>'<tr><td><input data-quarter="'+i+'" data-field="q" value="'+esc(r.q)+'" placeholder="Q2 FY27"></td><td><input type="number" data-quarter="'+i+'" data-field="revenue" value="'+esc(r.revenue)+'"></td><td><input type="number" data-quarter="'+i+'" data-field="pat" value="'+esc(r.pat)+'"></td><td><input type="number" data-quarter="'+i+'" data-field="margin" value="'+esc(r.margin)+'"></td><td><input type="number" data-quarter="'+i+'" data-field="cfo" value="'+esc(r.cfo)+'"></td><td><input data-quarter="'+i+'" data-field="note" value="'+esc(r.note)+'" placeholder="Source / notes"></td></tr>').join("");}
 function renderEvidence(){const a=company().evidence;$("evidenceList").innerHTML=a.length?a.map((e,i)=>'<article class="evidence"><b>'+esc(e.item)+'</b><span class="pill">'+esc(e.status)+'</span><p>'+esc(e.date||"No date")+' · <a href="'+esc(e.url)+'" target="_blank" rel="noopener">Source</a></p><p>'+esc(e.notes)+'</p><button data-action="delete-evidence" data-index="'+i+'">Delete</button></article>').join(""):'<p class="muted">No evidence recorded for this company.</p>';}
 function render(){
  $("stockCount").textContent=db.symbols.length;
@@ -90,12 +90,26 @@ function setTab(tab){activeTab=tab;document.querySelectorAll("[data-tab]").forEa
 function download(name,data,type){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function csvCell(v){return '"'+String(v??"").replace(/"/g,'""')+'"';}
 function addSymbols(raw){const found=parseSymbols(raw);if(!found.length){status("No valid tickers found. Try one per line: SUBROS, LT, RVNL, PRAJ, HEG.", "error");return;}const before=db.symbols.length;db.symbols=[...new Set([...db.symbols,...found])];found.forEach(id=>company(id));if(!selected)selected=found[0];persist();render();$("symbolsInput").value="";status(found.length+" valid symbol(s) detected; "+(db.symbols.length-before)+" new symbol(s) added. Watchlist total: "+db.symbols.length+".","success");}
+async function refreshResearch(){
+ const el=$("researchStatus"),btn=document.querySelector('[data-action="refresh-research"]');
+ if(btn)btn.disabled=true;if(el)el.textContent="Retrieving latest published research snapshot…";
+ try{
+  const r=await fetch("research-data.json?refresh="+Date.now(),{cache:"no-store"});
+  if(!r.ok)throw Error("Snapshot not published yet (HTTP "+r.status+"). Run the research workflow in GitHub Actions.");
+  const data=await r.json();if(!data.companies||!data.generatedAt)throw Error("No completed research snapshot is available yet.");
+  let updated=0;Object.entries(data.companies).forEach(([id,row])=>{if(db.symbols.includes(id)){company(id).autoResearch=row;updated++;}});
+  db.researchMeta={generatedAt:data.generatedAt,provider:data.provider,symbolCount:Object.keys(data.companies).length};persist();render();
+  const dt=new Date(data.generatedAt);if(el)el.textContent="Snapshot: "+dt.toLocaleString()+" · "+updated+"/"+db.symbols.length+" watchlist companies matched · "+data.provider;
+  status("Automated market snapshot loaded for "+updated+" watchlist companies. Missing fields remain blank; source is Yahoo Finance secondary data.",updated?"success":"error");
+ }catch(e){if(el)el.textContent="Research snapshot unavailable: "+e.message;status("Automated research not refreshed: "+e.message,"error");}
+ finally{if(btn)btn.disabled=false;}
+}
 function selfTest(){const cases=[["SUBROS\nLT\nRVNL\nPRAJ\nHEG",5],["| NSE:ACLGATI |\n| NSE:ADANIENT |",2],["Symbol,Company\nNSE:LT,Large Cap",1],["1. SUBROS\n2) RVNL",2]];return cases.every(([s,n])=>parseSymbols(s).length===n);}
 document.addEventListener("click",e=>{
  const tab=e.target.closest("[data-tab]");if(tab){setTab(tab.dataset.tab);return;}
  const b=e.target.closest("[data-action]");if(!b)return;
  const act=b.dataset.action;
- if(act==="add-symbols"){addSymbols($("symbolsInput").value);return;}
+ if(act==="refresh-research"){refreshResearch();return;}\n if(act==="add-symbols"){addSymbols($("symbolsInput").value);return;}
  if(act==="load-defaults"){db.symbols=[...new Set([...db.symbols,...DEFAULTS.map(cleanId)])];DEFAULTS.forEach(company);if(!selected)selected="NSE:SUBROS";persist();render();status("Starter list loaded. "+db.symbols.length+" symbols in watchlist.","success");return;}
  if(act==="select-stock"){selected=b.dataset.symbol;render();return;}
  if(act==="save-inputs"){document.querySelectorAll("[data-input]").forEach(el=>company().inputs[el.dataset.input]=el.value);persist();render();status("Company inputs saved and score recalculated.","success");return;}
@@ -116,5 +130,5 @@ $("singleSymbol").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDe
 window.addEventListener("error",e=>status("Application error: "+(e.message||"unknown JavaScript error"),"error"));
 window.addEventListener("unhandledrejection",e=>status("Application error: "+(e.reason?.message||String(e.reason)),"error"));
 render();setTab("overview");
-status(selfTest()?"Application ready. Import checks passed; paste symbols and select Add symbols.":"Application loaded, but importer self-check failed. Please report this message.","success");
+refreshResearch();\nstatus(selfTest()?"Application ready. Import checks passed; paste symbols and select Add symbols.":"Application loaded, but importer self-check failed. Please report this message.","success");
 })();
