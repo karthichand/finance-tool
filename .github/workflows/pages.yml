@@ -1,4 +1,5 @@
 name: Deploy V4 research dashboard
+# Deploy on every application asset change and validate JavaScript before publishing.
 on:
   push:
     branches: [main]
