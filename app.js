@@ -109,7 +109,8 @@ document.addEventListener("click",e=>{
  const tab=e.target.closest("[data-tab]");if(tab){setTab(tab.dataset.tab);return;}
  const b=e.target.closest("[data-action]");if(!b)return;
  const act=b.dataset.action;
- if(act==="refresh-research"){refreshResearch();return;}\n if(act==="add-symbols"){addSymbols($("symbolsInput").value);return;}
+ if(act==="refresh-research"){refreshResearch();return;}
+ if(act==="add-symbols"){addSymbols($("symbolsInput").value);return;}
  if(act==="load-defaults"){db.symbols=[...new Set([...db.symbols,...DEFAULTS.map(cleanId)])];DEFAULTS.forEach(company);if(!selected)selected="NSE:SUBROS";persist();render();status("Starter list loaded. "+db.symbols.length+" symbols in watchlist.","success");return;}
  if(act==="select-stock"){selected=b.dataset.symbol;render();return;}
  if(act==="save-inputs"){document.querySelectorAll("[data-input]").forEach(el=>company().inputs[el.dataset.input]=el.value);persist();render();status("Company inputs saved and score recalculated.","success");return;}
@@ -130,5 +131,6 @@ $("singleSymbol").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDe
 window.addEventListener("error",e=>status("Application error: "+(e.message||"unknown JavaScript error"),"error"));
 window.addEventListener("unhandledrejection",e=>status("Application error: "+(e.reason?.message||String(e.reason)),"error"));
 render();setTab("overview");
-refreshResearch();\nstatus(selfTest()?"Application ready. Import checks passed; paste symbols and select Add symbols.":"Application loaded, but importer self-check failed. Please report this message.","success");
+refreshResearch();
+status(selfTest()?"Application ready. Import checks passed; paste symbols and select Add symbols.":"Application loaded, but importer self-check failed. Please report this message.","success");
 })();
