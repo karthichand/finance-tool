@@ -63,7 +63,7 @@ function score(id=selected){
  if(a.Trend)s.Trend=clamp(50+2.2*(n("sectorReturn")??0)+1.5*(n("marketReturn")??0)+.8*((n("stockReturn")??n("sectorReturn")??0)-(n("sectorReturn")??0)));
  a.Volume=n("vol20")!==null&&n("vol6m")!==null;
  if(a.Volume){const ratio=n("vol20")!==null&&n("vol6m")?n("vol20")/n("vol6m"):1,dir=(n("stockReturn")??0)>0?1:-1;s.Volume=clamp(50+dir*(ratio-1)*40+.8*((n("delivery")??40)-40));}
- a.Rating=!!i.rating;const rating=i.rating||c.autoResearch?.inputs?.rating||"";const outlook=i.outlook||c.autoResearch?.inputs?.outlook||"Stable";const base=rating? (ratingMap[String(rating).toUpperCase().replace("−","-")]??50):50;s.Rating=clamp(base+(outlook==="Positive"?5:outlook==="Negative"?-10:outlook==="Watch Negative"?-18:0));
+ const rating=i.rating||c.autoResearch?.inputs?.rating||"";a.Rating=!!rating;const outlook=i.outlook||c.autoResearch?.inputs?.outlook||"Stable";const base=rating? (ratingMap[String(rating).toUpperCase().replace("−","-")]??50):50;s.Rating=clamp(base+(outlook==="Positive"?5:outlook==="Negative"?-10:outlook==="Watch Negative"?-18:0));
  let total=0,coverage=0;Object.entries(weights).forEach(([k,w])=>{total+=(s[k]??50)*w;if(a[k])coverage++;});
  return {scores:s,available:a,total,coverage,confidence:coverage*20,derived:{revenueGrowth:qRev,profitGrowth:qPat,marginChange,risingShare}};
 }
@@ -136,11 +136,61 @@ function importNseFiles(files){
  return {updated,parsedFiles,skippedRows,totalDays};
 }
 
+
+function tejStatus(message,kind="info"){const el=$("tejStatus");if(el){el.textContent=message;el.dataset.kind=kind;}}
+function tejKey(){try{return sessionStorage.getItem("tejhq_api_key")||"";}catch(_){return "";}}
+function rowsFromTej(payload){if(Array.isArray(payload))return payload;if(payload&&Array.isArray(payload.data))return payload.data;if(payload&&Array.isArray(payload.rows))return payload.rows;return [];}
+async function tejRequest(path,key=""){
+ const headers={Accept:"application/json"};if(key)headers.Authorization="Bearer "+key;
+ const response=await fetch("https://api.tejhq.dev"+path,{method:"GET",headers,cache:"no-store"});
+ let body=null;try{body=await response.json();}catch(_){}
+ if(!response.ok){const msg=body?.error?.message||body?.message||body?.error||("HTTP "+response.status);throw new Error(String(msg));}
+ return body;
+}
+function avg(values){return values.length?values.reduce((a,b)=>a+b,0)/values.length:null;}
+function dateDaysAgo(days){const d=new Date();d.setUTCDate(d.getUTCDate()-days);return d.toISOString().slice(0,10);}
+async function tejImportOne(id,key){
+ const parts=id.split(":");const exchange=(parts[0]||"NSE").toLowerCase();const symbol=parts.slice(1).join(":");
+ const from=dateDaysAgo(260),to=new Date().toISOString().slice(0,10);
+ const payload=await tejRequest("/v1/ohlcv/"+encodeURIComponent(exchange)+"/"+encodeURIComponent(symbol)+"?from="+from+"&to="+to);
+ const data=rowsFromTej(payload).map(r=>({date:String(r.date||r.trading_date||"").slice(0,10),close:Number(r.close??r.close_price),volume:Number(r.volume??r.total_volume??r.total_traded_quantity)})).filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&Number.isFinite(r.close)&&r.close>0&&Number.isFinite(r.volume)&&r.volume>=0).sort((a,b)=>a.date.localeCompare(b.date));
+ if(!data.length)throw new Error("No daily OHLCV rows returned for "+id+". Check the exchange symbol.");
+ const latest=data[data.length-1],vol20=data.slice(-20).map(r=>r.volume),vol126=data.slice(-126).map(r=>r.volume),inputs={};
+ if(data.length>=63){const old=data[data.length-63];if(old.close)inputs.stockReturn=(latest.close/old.close-1)*100;}
+ if(vol20.length>=20)inputs.vol20=avg(vol20);
+ if(vol126.length>=100)inputs.vol6m=avg(vol126);
+ let deliveryDate="";
+ if(key){
+  try{const dp=await tejRequest("/v1/delivery/"+encodeURIComponent(exchange)+"/"+encodeURIComponent(symbol)+"?from="+from+"&to="+to,key);const deliveries=rowsFromTej(dp).sort((a,b)=>String(a.date||"").localeCompare(String(b.date||"")));const last=deliveries[deliveries.length-1];if(last){const pct=Number(last.delivery_pct??last.deliv_per??last.delivery_percentage);if(Number.isFinite(pct)&&pct>=0){inputs.delivery=pct;deliveryDate=String(last.date||"");}}}catch(err){if(!/key_required|401|unauthor|invalid_key/i.test(err.message))throw err;}
+ }
+ const c=company(id);const previous=c.autoResearch||{};c.autoResearch={...previous,inputs:{...(previous.inputs||{}),...inputs},source:"TejHQ NSE/BSE official bhavcopy EOD API",sourceUrl:"https://tejhq.dev/docs",asOf:latest.date,historyCount:data.length,history:data,market:{...(previous.market||{}),price:latest.close,marketTime:latest.date},deliveryAsOf:deliveryDate||previous.deliveryAsOf||""};
+ return {id,count:data.length,date:latest.date,inputs,deliveryDate};
+}
+async function tejRefresh(ids){
+ const key=tejKey();if(!ids.length){tejStatus("No company selected. Add a symbol first.","error");return;}
+ let done=0,failed=0,errors=[];
+ tejStatus("Connecting to TejHQ and fetching daily history for "+ids.length+" company/companyies…");
+ for(const id of ids){
+  try{const r=await tejImportOne(id,key);done++;persist();render();tejStatus("TejHQ refresh: "+done+"/"+ids.length+" completed; latest "+r.id+" data "+r.date+". Daily records: "+r.count+".");}
+  catch(err){failed++;errors.push(id+": "+err.message);tejStatus("TejHQ refresh: "+done+" succeeded, "+failed+" failed. Latest error: "+errors[errors.length-1],"error");}
+  if(ids.length>1&&done+failed<ids.length)await new Promise(resolve=>setTimeout(resolve,key?350:2200));
+ }
+ db.researchMeta={provider:"TejHQ EOD API",refreshedAt:new Date().toISOString(),success:done,failed};persist();render();
+ if(done)tejStatus("TejHQ refresh completed. "+done+" company/companyies updated; "+failed+" failed. Scores were recalculated using available data. "+(failed?errors.slice(0,3).join(" | "):""),failed?"error":"success");
+ else tejStatus("TejHQ could not update any symbols. "+errors.slice(0,3).join(" | "),"error");
+}
+
 function selfTest(){const cases=[["SUBROS\nLT\nRVNL\nPRAJ\nHEG",5],["| NSE:ACLGATI |\n| NSE:ADANIENT |",2],["Symbol,Company\nNSE:LT,Large Cap",1],["1. SUBROS\n2) RVNL",2]];return cases.every(([s,n])=>parseSymbols(s).length===n);}
 document.addEventListener("click",e=>{
  const tab=e.target.closest("[data-tab]");if(tab){setTab(tab.dataset.tab);return;}
  const b=e.target.closest("[data-action]");if(!b)return;
  const act=b.dataset.action;
+
+ if(act==="save-tej-key"){const key=$("tejApiKey").value.trim();if(key&&!/^tej_live_[A-Za-z0-9_-]+$/.test(key)){tejStatus("That key format does not look like a TejHQ key. Please copy the full key from TejHQ.","error");return;}try{if(key)sessionStorage.setItem("tejhq_api_key",key);else sessionStorage.removeItem("tejhq_api_key");$("tejApiKey").value="";tejStatus(key?"TejHQ key saved for this browser tab session. It is not stored in GitHub or local browser storage.":"No key entered; keyless OHLCV mode will be used.","success");}catch(err){tejStatus("Could not store the key for this session: "+err.message,"error");}return;}
+ if(act==="clear-tej-key"){try{sessionStorage.removeItem("tejhq_api_key");$("tejApiKey").value="";tejStatus("TejHQ key cleared from this browser session.","success");}catch(_){tejStatus("Could not clear the session key.","error");}return;}
+ if(act==="tej-refresh-selected"){if(!selected){tejStatus("Select a company first.","error");return;}tejRefresh([selected]);return;}
+ if(act==="tej-refresh-all"){if(!db.symbols.length){tejStatus("Your watchlist is empty.","error");return;}if(!confirm("Fetch TejHQ end-of-day history for all "+db.symbols.length+" watchlist symbols? This may take several minutes on the keyless free tier."))return;tejRefresh([...db.symbols]);return;}
+
  if(act==="import-nse-csv"){$("nseCsvFiles").click();return;}
  if(act==="add-symbols"){addSymbols($("symbolsInput").value);return;}
  if(act==="load-defaults"){db.symbols=[...new Set([...db.symbols,...DEFAULTS.map(cleanId)])];DEFAULTS.forEach(company);if(!selected)selected="NSE:SUBROS";persist();render();status("Starter list loaded. "+db.symbols.length+" symbols in watchlist.","success");return;}
