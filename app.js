@@ -54,14 +54,14 @@ function score(id=selected){
  const marginChange=n("marginChange")??(margins.length>=5?margins[0].margin-margins[4].margin:null);
  const pats=q.map(x=>x.pat).filter(Number.isFinite);
  const risingShare=n("risingShare")??(pats.length>=2?(pats.slice(0,-1).filter((v,j)=>v>pats[j+1]).length/(pats.length-1))*100:null);
- const gAvailable=[revGrowth,patGrowth,risingShare,marginChange].some(v=>v!==null);
+ const gAvailable=[revGrowth,patGrowth,risingShare,marginChange].filter(v=>v!==null).length>=2;
  a.Growth=gAvailable;
  if(a.Growth)s.Growth=clamp(40+1.2*(revGrowth??0)+.6*(patGrowth??0)+30*((risingShare??50)/100-.5)+3*(marginChange??0));
- a.Value=["pe","sectorPe","roe","de"].some(k=>n(k)!==null);
+ a.Value=n("pe")!==null&&["sectorPe","roe","de"].some(k=>n(k)!==null);
  if(a.Value){const pe=n("pe"),sp=n("sectorPe"),rel=pe!==null&&sp!==null&&sp!==0?((sp-pe)/sp*40):0,roe=Math.max(-20,Math.min(25,((n("roe")??12)-12)*1.5)),de=Math.max(-5,Math.min(25,-((n("de")??.5)-.5)*15));s.Value=clamp(50+rel+roe+de);}
- a.Trend=["sectorReturn","marketReturn","stockReturn"].some(k=>n(k)!==null);
+ a.Trend=n("stockReturn")!==null&&n("marketReturn")!==null;
  if(a.Trend)s.Trend=clamp(50+2.2*(n("sectorReturn")??0)+1.5*(n("marketReturn")??0)+.8*((n("stockReturn")??n("sectorReturn")??0)-(n("sectorReturn")??0)));
- a.Volume=["vol20","vol6m","delivery"].some(k=>n(k)!==null);
+ a.Volume=n("vol20")!==null&&n("vol6m")!==null;
  if(a.Volume){const ratio=n("vol20")!==null&&n("vol6m")?n("vol20")/n("vol6m"):1,dir=(n("stockReturn")??0)>0?1:-1;s.Volume=clamp(50+dir*(ratio-1)*40+.8*((n("delivery")??40)-40));}
  a.Rating=!!i.rating;const rating=i.rating||c.autoResearch?.inputs?.rating||"";const outlook=i.outlook||c.autoResearch?.inputs?.outlook||"Stable";const base=ratingMap[String(rating||"UNRATED").toUpperCase().replace("−","-")]??45;s.Rating=clamp(base+(outlook==="Positive"?5:outlook==="Negative"?-10:outlook==="Watch Negative"?-18:0));
  let total=0,coverage=0;Object.entries(weights).forEach(([k,w])=>{total+=(s[k]??50)*w;if(a[k])coverage++;});
@@ -81,7 +81,7 @@ function render(){
  const allEvidence=db.symbols.flatMap(id=>company(id).evidence),verified=allEvidence.filter(e=>String(e.status).startsWith("Verified")).length;$("evidenceCoverage").textContent=allEvidence.length?Math.round(verified/allEvidence.length*100)+"%":"0%";
  if(!selected||!db.symbols.includes(selected))selected=db.symbols[0]||null;
  $("selectedTitle").textContent=selected||"No company selected";
- if(selected){const x=score(),c=company();$("compositeScore").textContent=x.total.toFixed(1);$("signal").textContent=x.coverage?recommendation(x.total):"Insufficient data";$("confidence").textContent=x.confidence+"%";$("factorCoverage").textContent=x.coverage+"/5";$("overviewConfidence").textContent=x.confidence+"%";$("factorScores").innerHTML=Object.entries(weights).map(([k,w])=>'<div class="factor"><div><b>'+k+'</b><span>'+(x.scores[k]??50).toFixed(1)+(x.available[k]?"":"*")+' · '+w*100+'%</span></div><div class="track"><i style="width:'+(x.scores[k]??50)+'%"></i></div></div>').join("");$("summary").textContent="8-quarter rows entered: "+c.quarters.filter(q=>q.q||q.revenue||q.pat).length+"/8. Evidence records: "+c.evidence.length+". Missing factors use a neutral placeholder and reduce confidence.";}
+ if(selected){const x=score(),c=company();$("compositeScore").textContent=x.total.toFixed(1);$("signal").textContent=x.coverage?recommendation(x.total):"Insufficient data";$("confidence").textContent=x.confidence+"%";$("factorCoverage").textContent=x.coverage+"/5";$("overviewConfidence").textContent=x.confidence+"%";$("factorScores").innerHTML=Object.entries(weights).map(([k,w])=>'<div class="factor"><div><b>'+k+'</b><span>'+(x.scores[k]??50).toFixed(1)+(x.available[k]?"":"*")+' · '+w*100+'%</span></div><div class="track"><i style="width:'+(x.scores[k]??50)+'%"></i></div></div>').join("");const auto=c.autoResearch;const autoCount=Object.keys(auto?.inputs||{}).length;const autoDate=auto?.asOf?new Date(auto.asOf).toLocaleString():"not loaded";$("summary").textContent="Automated source: "+(auto?.source||"not loaded")+". Data timestamp: "+autoDate+". Automated metrics available: "+autoCount+". Quarterly statements retrieved: "+(auto?.quarters?.length||0)+"/8. Manual evidence records: "+c.evidence.length+". Missing factors remain neutral and reduce confidence.";}
  else {$("compositeScore").textContent="—";$("signal").textContent="Not rated";$("confidence").textContent="0%";$("factorCoverage").textContent="0/5";}
  renderInputs();renderQuarters();renderEvidence();renderSourceLinks();
 }
