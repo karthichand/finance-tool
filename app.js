@@ -159,24 +159,25 @@ async function tejImportOne(id,key){
  if(data.length>=63){const old=data[data.length-63];if(old.close)inputs.stockReturn=(latest.close/old.close-1)*100;}
  if(vol20.length>=20)inputs.vol20=avg(vol20);
  if(vol126.length>=100)inputs.vol6m=avg(vol126);
- let deliveryDate="";
+ let deliveryDate="",adjustedAsOf="";
  if(key){
-  try{const dp=await tejRequest("/v1/delivery/"+encodeURIComponent(exchange)+"/"+encodeURIComponent(symbol)+"?from="+from+"&to="+to,key);const deliveries=rowsFromTej(dp).sort((a,b)=>String(a.date||"").localeCompare(String(b.date||"")));const last=deliveries[deliveries.length-1];if(last){const pct=Number(last.delivery_pct??last.deliv_per??last.delivery_percentage);if(Number.isFinite(pct)&&pct>=0){inputs.delivery=pct;deliveryDate=String(last.date||"");}}}catch(err){if(!/key_required|401|unauthor|invalid_key/i.test(err.message))throw err;}
+  try{const ap=await tejRequest("/v1/adjusted/"+encodeURIComponent(exchange)+"/"+encodeURIComponent(symbol)+"?from="+from+"&to="+to,key);const adjusted=rowsFromTej(ap).map(r=>({date:String(r.date||"").slice(0,10),close:Number(r.adj_close??r.adjusted_close)})).filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&Number.isFinite(r.close)&&r.close>0).sort((a,b)=>a.date.localeCompare(b.date));if(adjusted.length>=63){const last=adjusted[adjusted.length-1],old=adjusted[adjusted.length-63];if(old.close){inputs.stockReturn=(last.close/old.close-1)*100;adjustedAsOf=last.date;}}}catch(err){if(!/401|unauthor|invalid_key|key_required/i.test(err.message))throw err;}
+  try{const dp=await tejRequest("/v1/delivery/"+encodeURIComponent(exchange)+"/"+encodeURIComponent(symbol)+"?from="+from+"&to="+to,key);const deliveries=rowsFromTej(dp).sort((a,b)=>String(a.date||"").localeCompare(String(b.date||"")));const last=deliveries[deliveries.length-1];if(last){const pct=Number(last.delivery_pct);if(Number.isFinite(pct)&&pct>=0){inputs.delivery=pct;deliveryDate=String(last.date||"");}}}catch(err){if(!/401|unauthor|invalid_key|key_required/i.test(err.message))throw err;}
  }
- const c=company(id);const previous=c.autoResearch||{};c.autoResearch={...previous,inputs:{...(previous.inputs||{}),...inputs},source:"TejHQ NSE/BSE official bhavcopy EOD API",sourceUrl:"https://tejhq.dev/docs",asOf:latest.date,historyCount:data.length,history:data,market:{...(previous.market||{}),price:latest.close,marketTime:latest.date},deliveryAsOf:deliveryDate||previous.deliveryAsOf||""};
+ const c=company(id);const previous=c.autoResearch||{};c.autoResearch={...previous,inputs:{...(previous.inputs||{}),...inputs},source:"TejHQ NSE/BSE official bhavcopy EOD API",sourceUrl:"https://tejhq.dev/docs",asOf:latest.date,historyCount:data.length,history:data,market:{...(previous.market||{}),price:latest.close,marketTime:latest.date},deliveryAsOf:deliveryDate||previous.deliveryAsOf||"",adjustedAsOf:adjustedAsOf||previous.adjustedAsOf||""};
  return {id,count:data.length,date:latest.date,inputs,deliveryDate};
 }
 async function tejRefresh(ids){
  const key=tejKey();if(!ids.length){tejStatus("No company selected. Add a symbol first.","error");return;}
  let done=0,failed=0,errors=[];
- tejStatus("Connecting to TejHQ and fetching daily history for "+ids.length+" company/companyies…");
+ tejStatus("Connecting to TejHQ and fetching daily history for "+ids.length+" companies…");
  for(const id of ids){
   try{const r=await tejImportOne(id,key);done++;persist();render();tejStatus("TejHQ refresh: "+done+"/"+ids.length+" completed; latest "+r.id+" data "+r.date+". Daily records: "+r.count+".");}
   catch(err){failed++;errors.push(id+": "+err.message);tejStatus("TejHQ refresh: "+done+" succeeded, "+failed+" failed. Latest error: "+errors[errors.length-1],"error");}
   if(ids.length>1&&done+failed<ids.length)await new Promise(resolve=>setTimeout(resolve,key?350:2200));
  }
  db.researchMeta={provider:"TejHQ EOD API",refreshedAt:new Date().toISOString(),success:done,failed};persist();render();
- if(done)tejStatus("TejHQ refresh completed. "+done+" company/companyies updated; "+failed+" failed. Scores were recalculated using available data. "+(failed?errors.slice(0,3).join(" | "):""),failed?"error":"success");
+ if(done)tejStatus("TejHQ refresh completed. "+done+" companies updated; "+failed+" failed. Scores were recalculated using available data. "+(failed?errors.slice(0,3).join(" | "):""),failed?"error":"success");
  else tejStatus("TejHQ could not update any symbols. "+errors.slice(0,3).join(" | "),"error");
 }
 
