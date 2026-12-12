@@ -124,8 +124,10 @@ function importNseFiles(files){
  let updated=0,totalDays=0;
  records.forEach((arr,id)=>{
   const byDate=new Map(arr.map(x=>[x.date,x]));const data=[...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date));if(!data.length)return;
-  const latest=data[data.length-1],old=data[Math.max(0,data.length-64)],vol20=data.slice(-20).map(x=>x.volume),volAll=data.map(x=>x.volume);
-  const inputs={stockReturn:old.close?((latest.close/old.close)-1)*100:null,vol20:vol20.reduce((a,b)=>a+b,0)/vol20.length,vol6m:volAll.reduce((a,b)=>a+b,0)/volAll.length};
+  const latest=data[data.length-1],vol20=data.slice(-20).map(x=>x.volume),volAll=data.map(x=>x.volume),inputs={};
+  if(data.length>=64){const old=data[data.length-64];if(old.close)inputs.stockReturn=((latest.close/old.close)-1)*100;}
+  if(vol20.length>=20)inputs.vol20=vol20.reduce((a,b)=>a+b,0)/vol20.length;
+  if(data.length>=120)inputs.vol6m=volAll.reduce((a,b)=>a+b,0)/volAll.length;
   if(latest.deliveryPct!==null)inputs.delivery=latest.deliveryPct;else if(latest.delivery!==null&&latest.volume)inputs.delivery=latest.delivery/latest.volume*100;
   const c=company(id);c.autoResearch={...(c.autoResearch||{}),inputs,quarters:[],market:{price:latest.close,marketTime:latest.date},source:"NSE India official downloaded CSV report",sourceUrl:"https://www.nseindia.com/all-reports",asOf:latest.date,historyCount:data.length,history:data};
   updated++;totalDays+=data.length;
