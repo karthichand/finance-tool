@@ -34,7 +34,7 @@ function safeLoad(){
  try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&Array.isArray(x.symbols)&&x.companies&&typeof x.companies==="object"){x.symbols=[...new Set(x.symbols.map(cleanId).filter(Boolean))];return x;}}catch(e){}
  return {symbols:DEFAULTS.map(cleanId).filter(Boolean),companies:{}};
 }
-let db=safeLoad(),selected=db.symbols[0]||"NSE:SUBROS",activeTab="overview";
+let db=safeLoad();Object.values(db.companies||{}).forEach(c=>{if(String(c.autoResearch?.source||"").includes("Yahoo"))delete c.autoResearch;});if(String(db.researchMeta?.provider||"").includes("Yahoo"))delete db.researchMeta;let selected=db.symbols[0]||"NSE:SUBROS",activeTab="overview";
 function company(id=selected){if(!id)return blank();if(!db.companies[id])db.companies[id]=blank();let c=db.companies[id];if(!c.inputs)c.inputs={};if(!Array.isArray(c.quarters))c.quarters=blank().quarters;if(!Array.isArray(c.evidence))c.evidence=[];return c;}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));return true;}catch(e){status("Could not save in this browser: "+e.message);return false;}}
 function status(s,kind="info"){const el=$("importStatus");if(el){el.textContent=s;el.dataset.kind=kind;}}
@@ -142,7 +142,7 @@ function importNseFiles(files){
   const latest=data[data.length-1],old=data[Math.max(0,data.length-64)],vol20=data.slice(-20).map(x=>x.volume),volAll=data.map(x=>x.volume);
   const inputs={stockReturn:old.close?((latest.close/old.close)-1)*100:null,vol20:vol20.reduce((a,b)=>a+b,0)/vol20.length,vol6m:volAll.reduce((a,b)=>a+b,0)/volAll.length};
   if(latest.deliveryPct!==null)inputs.delivery=latest.deliveryPct;else if(latest.delivery!==null&&latest.volume)inputs.delivery=latest.delivery/latest.volume*100;
-  const c=company(id);c.autoResearch={...(c.autoResearch||{}),inputs:{...(c.autoResearch?.inputs||{}),...inputs},market:{price:latest.close,marketTime:latest.date},source:"NSE India official downloaded CSV report",sourceUrl:"https://www.nseindia.com/all-reports",asOf:latest.date,historyCount:data.length,history:data};
+  const c=company(id);c.autoResearch={...(c.autoResearch||{}),inputs,quarters:[],market:{price:latest.close,marketTime:latest.date},source:"NSE India official downloaded CSV report",sourceUrl:"https://www.nseindia.com/all-reports",asOf:latest.date,historyCount:data.length,history:data};
   updated++;totalDays+=data.length;
  });
  if(updated){db.researchMeta={provider:"NSE India official downloaded CSV reports",importedAt:new Date().toISOString(),companies:updated,rows:totalDays};persist();render();}
