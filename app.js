@@ -1,7 +1,7 @@
 /* V4 Indian Equity Research Platform — rebuilt V5, dependency-free */
 (function(){
 "use strict";
-var DB_KEY="v4_equity_db",SESSION_KEY="tejhq_api_key";
+var DB_KEY="v4_equity_db";
 var DEFAULTS=["SUBROS","LT","RVNL","PRAJ","HEG","ACLGATI","ADANIENT","ADANIPORTS","AFFLE","AIIL","APOLLOTYRE","ARE&M","AWFIS","BEL","BHEL","CGPOWER","CPSEETF","CYIENT","CYIENTDLM","DCXINDIA","DLF","EPACK","FEDERALBNK","GMRAIRPORT","GODREJIND","GOLDBETA","ICICIPRULI","INFY","IRCON","IRISDOREME","JSWENERGY","JWL","JYOTISTRUC","KALYANKJIL","LEMONTREE","LOKESHMACH","MANAPPURAM","MEDIASSIST","NCC","NHPC","NTPC","OLECTRA","PFC","POONAWALLA","PRAJIND","PRESTIGE","PURVA","RADICO","RAILTEL","RHFL","RPOWER","SILVER1","SJVN","SULA","TATAMOTORS","TATAMTRDVR","TATAPOWER","TITAN","TRIDENT","WELCORP","WELSPUNLIV","DCG","SMCGLOBAL","MOTILALOFS","HINDCOPPER","AARTIIND","AGI","GHCL","GRAPHITE","HBLENGINE","IREDA","JIOFIN","JSWINFRA","LXCHEM","MANINDS","NMDC","POWERGRID","RCF","SEQUENT","SHYAMMETL","SIGNATURE","TRENT"];
 var $=function(id){return document.getElementById(id);};
 var esc=function(v){return String(v===undefined||v===null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
@@ -253,42 +253,57 @@ function exportScores(){
  db.symbols.forEach(function(id){var x=calculate(id),r=x.returns;rows.push([id,x.score===null?"":x.score.toFixed(2),x.signal,x.coverage].concat(["Growth","Quality","Valuation","Balance","Momentum","Volume"].map(function(k){return x.available[k]?x.scores[k].toFixed(1):"";})).concat([r.cagr3,r.cagr5,r.cagr10,r.expected]));});
  download("v4-equity-scores.csv",rows.map(function(r){return r.map(cell).join(",");}).join("\n"),"text/csv");
 }
-function apiKey(){try{return sessionStorage.getItem(SESSION_KEY)||"";}catch(e){return "";}}
-function rowsFromApi(p){if(Array.isArray(p))return p;if(p&&Array.isArray(p.data))return p.data;if(p&&Array.isArray(p.rows))return p.rows;if(p&&p.data&&Array.isArray(p.data.rows))return p.data.rows;return [];}
-async function apiGet(path,key){
- var headers={Accept:"application/json"};if(key)headers.Authorization="Bearer "+key;
- var response=await fetch("https://api.tejhq.dev"+path,{headers:headers,cache:"no-store"}),body=null;try{body=await response.json();}catch(e){}
- if(!response.ok){var message=body&&((body.error&&body.error.message)||body.message||body.error);throw new Error(message||("TejHQ HTTP "+response.status));}return body;
+function yahooSymbol(id){
+ var p=id.split(":"),exchange=p[0],symbol=p.slice(1).join(":");
+ return symbol+(exchange==="NSE"?".NS":".BO");
 }
-function ago(days){var d=new Date();d.setUTCDate(d.getUTCDate()-days);return d.toISOString().slice(0,10);}
-async function refreshOne(id,key){
- var p=id.split(":"),ex=p[0].toLowerCase(),sym=p.slice(1).join(":"),from=ago(400),to=new Date().toISOString().slice(0,10);
- var body=await apiGet("/v1/ohlcv/"+encodeURIComponent(ex)+"/"+encodeURIComponent(sym)+"?from="+from+"&to="+to,key);
- var history=rowsFromApi(body).map(function(r){return {date:String(r.date||r.trading_date||"").slice(0,10),close:num(r.close??r.close_price),volume:num(r.volume??r.total_volume??r.total_traded_quantity)||0,deliveryPct:null,source:"TejHQ EOD"};}).filter(function(r){return /^\d{4}-\d{2}-\d{2}$/.test(r.date)&&r.close!==null&&r.close>0;}).sort(function(a,b){return a.date.localeCompare(b.date);});
- if(!history.length)throw new Error("No valid OHLCV rows for "+id+". Confirm the exchange symbol.");
- var c=company(id),map={};c.history.forEach(function(r){map[r.date]=r;});history.forEach(function(r){map[r.date]=Object.assign({},map[r.date]||{},r);});
- c.history=Object.keys(map).map(function(k){return map[k];}).sort(function(a,b){return a.date.localeCompare(b.date);}).slice(-1500);
- var adjustedReturn=null;
- if(key){
-  try{var dp=await apiGet("/v1/delivery/"+encodeURIComponent(ex)+"/"+encodeURIComponent(sym)+"?from="+from+"&to="+to,key),ds=rowsFromApi(dp);ds.forEach(function(r){var d=String(r.date||"").slice(0,10),pct=num(r.delivery_pct);if(pct!==null){var row=c.history.find(function(x){return x.date===d;});if(row)row.deliveryPct=pct;}});}catch(e){if(/401|unauthor|invalid|key|required/i.test(e.message))throw new Error("TejHQ free API key was rejected while fetching delivery data. Re-enter a valid key.");throw e;}
-  try{var ap=await apiGet("/v1/adjusted/"+encodeURIComponent(ex)+"/"+encodeURIComponent(sym)+"?from="+from+"&to="+to,key),ar=rowsFromApi(ap).map(function(r){return {date:String(r.date||"").slice(0,10),close:num(r.adj_close??r.adjusted_close)};}).filter(function(r){return /^\d{4}-\d{2}-\d{2}$/.test(r.date)&&r.close!==null&&r.close>0;}).sort(function(a,b){return a.date.localeCompare(b.date);});if(ar.length>=63){var al=ar[ar.length-1],ao=ar[ar.length-63];if(ao.close)adjustedReturn=(al.close/ao.close-1)*100;}}catch(e){if(/401|unauthor|invalid|key|required/i.test(e.message))throw new Error("TejHQ free API key was rejected while fetching adjusted prices. Re-enter a valid key.");throw e;}
+async function fetchYahooChart(symbol,host){
+ var url="https://"+host+".finance.yahoo.com/v8/finance/chart/"+encodeURIComponent(symbol)+"?range=2y&interval=1d&events=div%2Csplits";
+ var response;
+ try{response=await fetch(url,{headers:{Accept:"application/json"},cache:"no-store"});}
+ catch(e){throw new Error("Yahoo Finance could not be reached from this browser (often a CORS/network restriction). Try again or use the fallback research links and CSV import. "+e.message);}
+ if(!response.ok)throw new Error("Yahoo Finance "+host+" returned HTTP "+response.status);
+ var payload=await response.json(),result=payload&&payload.chart&&payload.chart.result&&payload.chart.result[0];
+ if(!result){var msg=payload&&payload.chart&&payload.chart.error&&payload.chart.error.description;throw new Error(msg||"Yahoo Finance returned no chart data for "+symbol);}
+ return result;
+}
+async function refreshOne(id){
+ var symbol=yahooSymbol(id),result=null,lastError=null;
+ for(var h=0;h<2;h++){
+  try{result=await fetchYahooChart(symbol,h===0?"query1":"query2");if(result)break;}
+  catch(e){lastError=e;}
  }
- var latest=c.history[c.history.length-1];c.market={source:"TejHQ official exchange EOD API",asOf:latest.date,price:latest.close,stockReturn3m:adjustedReturn};
+ if(!result)throw new Error((lastError&&lastError.message)||"Yahoo Finance did not return data for "+symbol+".");
+ var timestamps=result.timestamp||[],quote=result.indicators&&result.indicators.quote&&result.indicators.quote[0]||{},adj=result.indicators&&result.indicators.adjclose&&result.indicators.adjclose[0]&&result.indicators.adjclose[0].adjclose||[];
+ var closes=quote.close||[],volumes=quote.volume||[],history=[];
+ timestamps.forEach(function(ts,i){
+  var close=num(closes[i]),date=new Date(ts*1000).toISOString().slice(0,10);
+  if(close!==null&&close>0)history.push({date:date,close:close,volume:num(volumes[i])||0,deliveryPct:null,source:"Yahoo Finance"});
+ });
+ if(!history.length)throw new Error("Yahoo Finance returned no valid daily prices for "+symbol+". Check whether the ticker is listed or has been renamed.");
+ var c=company(id),map={};c.history.forEach(function(r){map[r.date]=r;});
+ history.forEach(function(r){map[r.date]=Object.assign({},map[r.date]||{},r);});
+ c.history=Object.keys(map).map(function(k){return map[k];}).sort(function(a,b){return a.date.localeCompare(b.date);}).slice(-1500);
+ var adjusted=history.map(function(r,i){return {date:r.date,close:num(adj[timestamps.findIndex(function(ts){return new Date(ts*1000).toISOString().slice(0,10)===r.date;} )])};}).filter(function(r){return r.close!==null&&r.close>0;});
+ var adjustedReturn=null;
+ if(adjusted.length>=63){var al=adjusted[adjusted.length-1],ao=adjusted[adjusted.length-63];if(ao.close)adjustedReturn=(al.close/ao.close-1)*100;}
+ var latest=history[history.length-1],meta=result.meta||{};
+ c.market={source:"Yahoo Finance daily chart",asOf:latest.date,price:latest.close,stockReturn3m:adjustedReturn,currency:meta.currency||"INR",exchangeName:meta.exchangeName||meta.fullExchangeName||""};
  return {symbol:id,rows:history.length,date:latest.date};
 }
 async function refreshSymbols(ids){
- var key=apiKey();if(!ids.length){notify("Select a company first.",true);return;}
- $("connectionState").textContent=key?"Key active · session only":"Keyless mode";
- setMarketStatus("Connecting to TejHQ for "+ids.length+" symbol(s)…");
+ if(!ids.length){notify("Select a company first.",true);return;}
+ $("connectionState").textContent="Yahoo Finance · public chart data";
+ setMarketStatus("Connecting to Yahoo Finance for "+ids.length+" symbol(s)…");
  var done=0,failed=[];
  for(var i=0;i<ids.length;i++){
-  try{var r=await refreshOne(ids[i],key);done++;db.meta={provider:"TejHQ EOD",refreshedAt:new Date().toISOString()};save();render();setMarketStatus("Updated "+r.symbol+" — "+r.rows+" rows, latest "+r.date+". ("+done+"/"+ids.length+")");}
+  try{var r=await refreshOne(ids[i]);done++;db.meta={provider:"Yahoo Finance",refreshedAt:new Date().toISOString()};save();render();setMarketStatus("Updated "+r.symbol+" — "+r.rows+" daily rows, latest "+r.date+". ("+done+"/"+ids.length+")");}
   catch(e){failed.push(ids[i]+": "+e.message);setMarketStatus("Refresh issue: "+failed[failed.length-1],true);}
-  if(i<ids.length-1)await new Promise(function(resolve){setTimeout(resolve,2200);});
+  if(i<ids.length-1)await new Promise(function(resolve){setTimeout(resolve,1400);});
  }
- db.meta={provider:"TejHQ EOD",refreshedAt:new Date().toISOString(),success:done,failed:failed.length};save();render();
- if(done){setMarketStatus("Refresh finished: "+done+" updated, "+failed.length+" failed."+(failed.length?" First issue: "+failed[0]:""),failed.length>0);notify("Market refresh complete: "+done+" updated; "+failed.length+" failed.",failed.length>0);}
- else{setMarketStatus("No symbols updated. "+(failed[0]||"No response from provider."),true);notify("TejHQ refresh failed. Check key, symbol and provider availability.",true);}
+ db.meta={provider:"Yahoo Finance",refreshedAt:new Date().toISOString(),success:done,failed:failed.length};save();render();
+ if(done){setMarketStatus("Yahoo refresh finished: "+done+" updated, "+failed.length+" failed."+(failed.length?" First issue: "+failed[0]:""),failed.length>0);notify("Yahoo Finance refresh complete: "+done+" updated; "+failed.length+" failed.",failed.length>0);}
+ else{setMarketStatus("No symbols updated. "+(failed[0]||"Yahoo Finance returned no data."),true);notify("Yahoo Finance refresh failed. Check browser network/CORS access and symbol validity.",true);}
 }
 function selfTest(){
  var tests=[["SUBROS\nLT\nRVNL\nPRAJ\nHEG",5],["| NSE:ACLGATI |\n| NSE:ADANIENT |",2],["Symbol,Company\nNSE:LT,Large Cap",1],["1. SUBROS\n2) RVNL",2]];
@@ -318,8 +333,7 @@ function init(){
   company().evidence.push({category:$("evidenceCategory").value,date:$("evidenceDate").value,url:url,finding:finding,quality:$("evidenceQuality").value,impact:$("evidenceImpact").value});$("evidenceFinding").value="";$("evidenceUrl").value="";save();renderSelected();notify("Evidence record saved.");
  });
  $("evidenceList").addEventListener("click",function(e){var b=e.target.closest("[data-delete-evidence]");if(!b)return;company().evidence.splice(Number(b.dataset.deleteEvidence),1);save();renderSelected();notify("Evidence record removed.");});
- bind("saveKeyBtn","click",function(){var key=$("apiKey").value.trim();if(key&&!/^tej_live_[A-Za-z0-9_-]+$/.test(key)){setMarketStatus("Key format not recognised. Copy the full key from TejHQ.",true);return;}try{if(key)sessionStorage.setItem(SESSION_KEY,key);else sessionStorage.removeItem(SESSION_KEY);$("apiKey").value="";$("connectionState").textContent=key?"Key active · session only":"Keyless mode";setMarketStatus(key?"TejHQ key saved in this tab session only.":"No key saved; keyless mode will be used.");}catch(e){setMarketStatus("Could not store session key: "+e.message,true);}});
- bind("clearKeyBtn","click",function(){try{sessionStorage.removeItem(SESSION_KEY);$("apiKey").value="";$("connectionState").textContent="Not connected";setMarketStatus("Session key cleared.");}catch(e){setMarketStatus("Could not clear session key.",true);}});
+ $("connectionState").textContent="Yahoo Finance · public chart data";
  bind("refreshOneBtn","click",function(){if(!selected){notify("Select a share first.",true);return;}refreshSymbols([selected]);});
  bind("refreshAllBtn","click",function(){if(!db.symbols.length){notify("Watchlist is empty.",true);return;}if(confirm("Refresh "+db.symbols.length+" symbols from TejHQ EOD? This can take several minutes on keyless mode."))refreshSymbols(db.symbols.slice());});
  bind("exportBtn","click",exportScores);bind("backupBtn","click",backup);bind("backupBottomBtn","click",backup);
@@ -330,7 +344,7 @@ function init(){
  window.addEventListener("unhandledrejection",function(e){notify("Application error: "+(e.reason&&e.reason.message||String(e.reason)),true);});
  $("connectionState").textContent=apiKey()?"Key active · session only":"Not connected";
  render();setTab("dashboard");
- if(!selfTest())notify("Watchlist parser self-test failed. Please report this.",true);else notify("V5 research workspace loaded. Watchlist and scoring engine ready.");
+ if(!selfTest())notify("Watchlist parser self-test failed. Please report this.",true);else notify("V6 Yahoo-first research workspace loaded. Watchlist and scoring engine ready.");
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
