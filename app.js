@@ -50,12 +50,12 @@ function migrate(){
    c.evidence=Array.isArray(old.evidence)?old.evidence.slice():[];
    if(old.autoResearch){
     var ar=old.autoResearch;
-    c.history=Array.isArray(ar.history)?ar.history.map(function(r){return {date:String(r.date||"").slice(0,10),close:num(r.close),volume:num(r.volume),deliveryPct:num(r.deliveryPct),source:ar.source||"TejHQ"};}).filter(function(r){return r.date&&r.close!==null;}):[];
+    c.history=Array.isArray(ar.history)?ar.history.map(function(r){return {date:String(r.date||"").slice(0,10),close:num(r.close),volume:num(r.volume),deliveryPct:num(r.deliveryPct),source:ar.source||"Previously imported market history"};}).filter(function(r){return r.date&&r.close!==null;}):[];
     c.market=Object.assign({},ar.market||{});
     Object.keys(ar.inputs||{}).forEach(function(k){if(c.inputs[k]===undefined)c.inputs[k]=ar.inputs[k];});
     if(c.inputs.stockReturn===undefined&&ar.inputs&&ar.inputs.stockReturn!==undefined)c.inputs.stockReturn=ar.inputs.stockReturn;
     if(c.market.price===undefined&&ar.market)c.market.price=ar.market.price;
-    c.market.source=ar.source||"Imported market history";c.market.asOf=ar.asOf||"";
+    c.market.source=ar.source||"Previously imported market history";c.market.asOf=ar.asOf||"";
    }
    db.companies[id]=c;
   });
@@ -173,7 +173,8 @@ function renderEvidence(){
 function renderLinks(){
  var sym=selected?selected.split(":")[1]:"";if(!sym){$("primaryLinks").innerHTML="";return;}
  var clean=sym.replace(/&/g,"");
- var links=[["NSE quote","https://www.nseindia.com/get-quotes/equity?symbol="+encodeURIComponent(clean)],["Screener financials","https://www.screener.in/company/"+encodeURIComponent(clean)+"/"],["Company investor relations","https://www.google.com/search?q="+encodeURIComponent(sym+" investor relations annual report investor presentation")],["NSE filings","https://www.google.com/search?q="+encodeURIComponent("site:nseindia.com "+sym+" financial results")],["Credit rating","https://www.google.com/search?q="+encodeURIComponent(sym+" CRISIL ICRA CARE rating rationale")]];
+ var yahoo=yahooSymbol(selected);
+ var links=[["Yahoo Finance quote","https://finance.yahoo.com/quote/"+encodeURIComponent(yahoo)+"/"],["Screener financials","https://www.screener.in/company/"+encodeURIComponent(clean)+"/"],["NSE quote & filings","https://www.nseindia.com/get-quotes/equity?symbol="+encodeURIComponent(clean)],["BSE filings","https://www.google.com/search?q="+encodeURIComponent("site:bseindia.com "+sym+" corporate announcements financial results")],["Company investor relations","https://www.google.com/search?q="+encodeURIComponent(sym+" investor relations annual report investor presentation")],["Shareholding pattern","https://www.google.com/search?q="+encodeURIComponent("site:nseindia.com "+sym+" shareholding pattern")],["Credit rating","https://www.google.com/search?q="+encodeURIComponent(sym+" CRISIL ICRA CARE rating rationale")],["Tickertape cross-check","https://www.google.com/search?q="+encodeURIComponent("site:tickertape.in "+sym+" stock")]];
  $("primaryLinks").innerHTML=links.map(function(x){return '<a href="'+esc(x[1])+'" target="_blank" rel="noopener">'+esc(x[0])+' ↗</a>';}).join("");
 }
 function render(){
