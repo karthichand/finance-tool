@@ -270,8 +270,8 @@ async function refreshOne(id,key){
  c.history=Object.keys(map).map(function(k){return map[k];}).sort(function(a,b){return a.date.localeCompare(b.date);}).slice(-1500);
  var adjustedReturn=null;
  if(key){
-  try{var dp=await apiGet("/v1/delivery/"+encodeURIComponent(ex)+"/"+encodeURIComponent(sym)+"?from="+from+"&to="+to,key),ds=rowsFromApi(dp);ds.forEach(function(r){var d=String(r.date||"").slice(0,10),pct=num(r.delivery_pct);if(pct!==null){var row=c.history.find(function(x){return x.date===d;});if(row)row.deliveryPct=pct;}});}catch(e){if(!/401|unauthor|invalid|key|required/i.test(e.message))throw e;}
-  try{var ap=await apiGet("/v1/adjusted/"+encodeURIComponent(ex)+"/"+encodeURIComponent(sym)+"?from="+from+"&to="+to,key),ar=rowsFromApi(ap).map(function(r){return {date:String(r.date||"").slice(0,10),close:num(r.adj_close??r.adjusted_close)};}).filter(function(r){return /^\d{4}-\d{2}-\d{2}$/.test(r.date)&&r.close!==null&&r.close>0;}).sort(function(a,b){return a.date.localeCompare(b.date);});if(ar.length>=63){var al=ar[ar.length-1],ao=ar[ar.length-63];if(ao.close)adjustedReturn=(al.close/ao.close-1)*100;}}catch(e){if(!/401|unauthor|invalid|key|required/i.test(e.message))throw e;}
+  try{var dp=await apiGet("/v1/delivery/"+encodeURIComponent(ex)+"/"+encodeURIComponent(sym)+"?from="+from+"&to="+to,key),ds=rowsFromApi(dp);ds.forEach(function(r){var d=String(r.date||"").slice(0,10),pct=num(r.delivery_pct);if(pct!==null){var row=c.history.find(function(x){return x.date===d;});if(row)row.deliveryPct=pct;}});}catch(e){if(/401|unauthor|invalid|key|required/i.test(e.message))throw new Error("TejHQ free API key was rejected while fetching delivery data. Re-enter a valid key.");throw e;}
+  try{var ap=await apiGet("/v1/adjusted/"+encodeURIComponent(ex)+"/"+encodeURIComponent(sym)+"?from="+from+"&to="+to,key),ar=rowsFromApi(ap).map(function(r){return {date:String(r.date||"").slice(0,10),close:num(r.adj_close??r.adjusted_close)};}).filter(function(r){return /^\d{4}-\d{2}-\d{2}$/.test(r.date)&&r.close!==null&&r.close>0;}).sort(function(a,b){return a.date.localeCompare(b.date);});if(ar.length>=63){var al=ar[ar.length-1],ao=ar[ar.length-63];if(ao.close)adjustedReturn=(al.close/ao.close-1)*100;}}catch(e){if(/401|unauthor|invalid|key|required/i.test(e.message))throw new Error("TejHQ free API key was rejected while fetching adjusted prices. Re-enter a valid key.");throw e;}
  }
  var latest=c.history[c.history.length-1];c.market={source:"TejHQ official exchange EOD API",asOf:latest.date,price:latest.close,stockReturn3m:adjustedReturn};
  return {symbol:id,rows:history.length,date:latest.date};
@@ -284,7 +284,7 @@ async function refreshSymbols(ids){
  for(var i=0;i<ids.length;i++){
   try{var r=await refreshOne(ids[i],key);done++;db.meta={provider:"TejHQ EOD",refreshedAt:new Date().toISOString()};save();render();setMarketStatus("Updated "+r.symbol+" — "+r.rows+" rows, latest "+r.date+". ("+done+"/"+ids.length+")");}
   catch(e){failed.push(ids[i]+": "+e.message);setMarketStatus("Refresh issue: "+failed[failed.length-1],true);}
-  if(i<ids.length-1)await new Promise(function(resolve){setTimeout(resolve,key?1200:2200);});
+  if(i<ids.length-1)await new Promise(function(resolve){setTimeout(resolve,2200);});
  }
  db.meta={provider:"TejHQ EOD",refreshedAt:new Date().toISOString(),success:done,failed:failed.length};save();render();
  if(done){setMarketStatus("Refresh finished: "+done+" updated, "+failed.length+" failed."+(failed.length?" First issue: "+failed[0]:""),failed.length>0);notify("Market refresh complete: "+done+" updated; "+failed.length+" failed.",failed.length>0);}
