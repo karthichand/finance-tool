@@ -63,7 +63,7 @@ function score(id=selected){
  if(a.Trend)s.Trend=clamp(50+2.2*(n("sectorReturn")??0)+1.5*(n("marketReturn")??0)+.8*((n("stockReturn")??n("sectorReturn")??0)-(n("sectorReturn")??0)));
  a.Volume=n("vol20")!==null&&n("vol6m")!==null;
  if(a.Volume){const ratio=n("vol20")!==null&&n("vol6m")?n("vol20")/n("vol6m"):1,dir=(n("stockReturn")??0)>0?1:-1;s.Volume=clamp(50+dir*(ratio-1)*40+.8*((n("delivery")??40)-40));}
- a.Rating=!!i.rating;const rating=i.rating||c.autoResearch?.inputs?.rating||"";const outlook=i.outlook||c.autoResearch?.inputs?.outlook||"Stable";const base=ratingMap[String(rating||"UNRATED").toUpperCase().replace("−","-")]??45;s.Rating=clamp(base+(outlook==="Positive"?5:outlook==="Negative"?-10:outlook==="Watch Negative"?-18:0));
+ a.Rating=!!i.rating;const rating=i.rating||c.autoResearch?.inputs?.rating||"";const outlook=i.outlook||c.autoResearch?.inputs?.outlook||"Stable";const base=rating? (ratingMap[String(rating).toUpperCase().replace("−","-")]??50):50;s.Rating=clamp(base+(outlook==="Positive"?5:outlook==="Negative"?-10:outlook==="Watch Negative"?-18:0));
  let total=0,coverage=0;Object.entries(weights).forEach(([k,w])=>{total+=(s[k]??50)*w;if(a[k])coverage++;});
  return {scores:s,available:a,total,coverage,confidence:coverage*20,derived:{revenueGrowth:qRev,profitGrowth:qPat,marginChange,risingShare}};
 }
