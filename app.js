@@ -45,7 +45,7 @@ const clamp=x=>Math.max(0,Math.min(100,x));
 function score(id=selected){
  const c=company(id),i=c.inputs,n=k=>num(k,id),s={},a={};
  // Derive growth inputs from the eight-quarter table when the user has not supplied explicit growth metrics.
- const manualHas=c.quarters.some(r=>r.q||r.revenue!==""||r.pat!==""||r.margin!=="");const sourceQuarters=manualHas?c.quarters:(c.autoResearch?.quarters||c.quarters);const q=sourceQuarters.map(r=>({revenue:Number(r.revenue),pat:Number(r.pat),margin:Number(r.margin)}));
+ const manualHas=c.quarters.some(r=>r.q||r.revenue!==""||r.pat!==""||r.margin!=="");const sourceQuarters=manualHas?c.quarters:(c.autoResearch?.quarters||c.quarters);const toNum=v=>v===""||v===null||v===undefined?NaN:Number(v);const q=sourceQuarters.map(r=>({revenue:toNum(r.revenue),pat:toNum(r.pat),margin:toNum(r.margin)}));
  const valid=(x,k)=>Number.isFinite(x[k]);
  const qRev=q[0]&&q[4]&&valid(q[0],"revenue")&&valid(q[4],"revenue")&&q[4].revenue!==0?((q[0].revenue/q[4].revenue)-1)*100:null;
  const qPat=q[0]&&q[4]&&valid(q[0],"pat")&&valid(q[4],"pat")&&q[4].pat!==0?((q[0].pat/q[4].pat)-1)*100:null;
