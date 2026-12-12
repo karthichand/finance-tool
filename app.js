@@ -90,21 +90,6 @@ function setTab(tab){activeTab=tab;document.querySelectorAll("[data-tab]").forEa
 function download(name,data,type){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function csvCell(v){return '"'+String(v??"").replace(/"/g,'""')+'"';}
 function addSymbols(raw){const found=parseSymbols(raw);if(!found.length){status("No valid tickers found. Try one per line: SUBROS, LT, RVNL, PRAJ, HEG.", "error");return;}const before=db.symbols.length;db.symbols=[...new Set([...db.symbols,...found])];found.forEach(id=>company(id));if(!selected)selected=found[0];persist();render();$("symbolsInput").value="";status(found.length+" valid symbol(s) detected; "+(db.symbols.length-before)+" new symbol(s) added. Watchlist total: "+db.symbols.length+".","success");}
-async function refreshResearch(){
- const el=$("researchStatus"),btn=document.querySelector('[data-action="refresh-research"]');
- if(btn)btn.disabled=true;if(el)el.textContent="Retrieving latest published research snapshot…";
- try{
-  const r=await fetch("research-data.json?refresh="+Date.now(),{cache:"no-store"});
-  if(!r.ok)throw Error("Snapshot not published yet (HTTP "+r.status+"). Run the research workflow in GitHub Actions.");
-  const data=await r.json();if(!data.companies||!data.generatedAt)throw Error("No completed research snapshot is available yet.");
-  let updated=0;Object.entries(data.companies).forEach(([id,row])=>{if(db.symbols.includes(id)){company(id).autoResearch=row;updated++;}});
-  db.researchMeta={generatedAt:data.generatedAt,provider:data.provider,symbolCount:Object.keys(data.companies).length};persist();render();
-  const dt=new Date(data.generatedAt);if(el)el.textContent="Snapshot: "+dt.toLocaleString()+" · "+updated+"/"+db.symbols.length+" watchlist companies matched · "+data.provider;
-  status("Automated market snapshot loaded for "+updated+" watchlist companies. Missing fields remain blank; source is Yahoo Finance secondary data.",updated?"success":"error");
- }catch(e){if(el)el.textContent="Research snapshot unavailable: "+e.message;status("Automated research not refreshed: "+e.message,"error");}
- finally{if(btn)btn.disabled=false;}
-}
-
 // NSE public-report CSV import. The user downloads reports from NSE's own UI;
  // the browser parses them locally without scraping NSE or using an unofficial feed.
 function csvRows(text){
