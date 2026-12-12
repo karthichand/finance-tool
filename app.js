@@ -43,18 +43,29 @@ const weights={Growth:.35,Value:.20,Trend:.20,Volume:.10,Rating:.15};
 const ratingMap={"AAA":100,"AA+":95,"AA":90,"AA-":84,"A+":76,"A":68,"A-":60,"BBB+":50,"BBB":42,"BBB-":34,"BB":20,"B":8,"UNRATED":45};
 const clamp=x=>Math.max(0,Math.min(100,x));
 function score(id=selected){
- const n=k=>num(k,id),c=company(id),i=c.inputs,s={},a={};
- const g=["revenueGrowth","profitGrowth","risingShare","marginChange"];a.Growth=g.some(k=>n(k)!==null);
- if(a.Growth)s.Growth=clamp(40+1.2*(n("revenueGrowth")??0)+.6*(n("profitGrowth")??0)+30*((n("risingShare")??50)/100-.5)+3*(n("marginChange")??0));
+ const c=company(id),i=c.inputs,n=k=>num(k,id),s={},a={};
+ // Derive growth inputs from the eight-quarter table when the user has not supplied explicit growth metrics.
+ const q=c.quarters.map(r=>({revenue:Number(r.revenue),pat:Number(r.pat),margin:Number(r.margin)}));
+ const valid=(x,k)=>Number.isFinite(x[k]);
+ const qRev=q[0]&&q[4]&&valid(q[0],"revenue")&&valid(q[4],"revenue")&&q[4].revenue!==0?((q[0].revenue/q[4].revenue)-1)*100:null;
+ const qPat=q[0]&&q[4]&&valid(q[0],"pat")&&valid(q[4],"pat")&&q[4].pat!==0?((q[0].pat/q[4].pat)-1)*100:null;
+ const revGrowth=n("revenueGrowth")??qRev,patGrowth=n("profitGrowth")??qPat;
+ const margins=q.filter(x=>Number.isFinite(x.margin));
+ const marginChange=n("marginChange")??(margins.length>=5?margins[0].margin-margins[4].margin:null);
+ const pats=q.map(x=>x.pat).filter(Number.isFinite);
+ const risingShare=n("risingShare")??(pats.length>=2?(pats.slice(0,-1).filter((v,j)=>v>pats[j+1]).length/(pats.length-1))*100:null);
+ const gAvailable=[revGrowth,patGrowth,risingShare,marginChange].some(v=>v!==null);
+ a.Growth=gAvailable;
+ if(a.Growth)s.Growth=clamp(40+1.2*(revGrowth??0)+.6*(patGrowth??0)+30*((risingShare??50)/100-.5)+3*(marginChange??0));
  a.Value=["pe","sectorPe","roe","de"].some(k=>n(k)!==null);
- if(a.Value){const pe=n("pe"),sp=n("sectorPe"),rel=pe!==null&&sp!==null&&sp!==0?clamp(50+((sp-pe)/sp*40))-50:0,roe=Math.max(-20,Math.min(25,((n("roe")??12)-12)*1.5)),de=Math.max(-5,Math.min(25,-((n("de")??.5)-.5)*15));s.Value=clamp(50+rel+roe+de);}
+ if(a.Value){const pe=n("pe"),sp=n("sectorPe"),rel=pe!==null&&sp!==null&&sp!==0?((sp-pe)/sp*40):0,roe=Math.max(-20,Math.min(25,((n("roe")??12)-12)*1.5)),de=Math.max(-5,Math.min(25,-((n("de")??.5)-.5)*15));s.Value=clamp(50+rel+roe+de);}
  a.Trend=["sectorReturn","marketReturn","stockReturn"].some(k=>n(k)!==null);
  if(a.Trend)s.Trend=clamp(50+2.2*(n("sectorReturn")??0)+1.5*(n("marketReturn")??0)+.8*((n("stockReturn")??n("sectorReturn")??0)-(n("sectorReturn")??0)));
  a.Volume=["vol20","vol6m","delivery"].some(k=>n(k)!==null);
  if(a.Volume){const ratio=n("vol20")!==null&&n("vol6m")?n("vol20")/n("vol6m"):1,dir=(n("stockReturn")??0)>0?1:-1;s.Volume=clamp(50+dir*(ratio-1)*40+.8*((n("delivery")??40)-40));}
  a.Rating=!!i.rating;const base=ratingMap[String(i.rating||"UNRATED").toUpperCase().replace("−","-")]??45;s.Rating=clamp(base+(i.outlook==="Positive"?5:i.outlook==="Negative"?-10:i.outlook==="Watch Negative"?-18:0));
  let total=0,coverage=0;Object.entries(weights).forEach(([k,w])=>{total+=(s[k]??50)*w;if(a[k])coverage++;});
- return {scores:s,available:a,total,coverage,confidence:coverage*20};
+ return {scores:s,available:a,total,coverage,confidence:coverage*20,derived:{revenueGrowth:qRev,profitGrowth:qPat,marginChange,risingShare}};
 }
 const recommendation=v=>v>=75?"Strong Buy":v>=62?"Buy":v>=48?"Hold":v>=38?"Reduce":"Sell";
 const numericFields=[["revenueGrowth","Revenue growth YoY (%)"],["profitGrowth","PAT growth YoY (%)"],["risingShare","Quarters with rising PAT (%)"],["marginChange","Operating margin change (pp)"],["pe","Company P/E"],["sectorPe","Sector median P/E"],["roe","ROE (%)"],["de","Debt / equity"],["sectorReturn","Sector 3-month return (%)"],["marketReturn","Nifty 3-month return (%)"],["stockReturn","Stock 3-month return (%)"],["vol20","20-day average volume"],["vol6m","6-month average daily volume"],["delivery","Delivery (%)"]];
@@ -65,12 +76,12 @@ function renderEvidence(){const a=company().evidence;$("evidenceList").innerHTML
 function render(){
  $("stockCount").textContent=db.symbols.length;
  const list=$("watchlist");list.innerHTML="";
- db.symbols.forEach(id=>{const x=score(id),b=document.createElement("button");b.type="button";b.className="stock"+(id===selected?" selected":"");b.dataset.action="select-stock";b.dataset.symbol=id;b.innerHTML='<strong>'+esc(id)+'</strong><span>'+(x.coverage?recommendation(x.total):"Needs data")+'</span><b>'+(x.coverage?x.total.toFixed(1):"—")+'</b><small>Confidence '+x.confidence+'% · '+x.coverage+'/5 factors</small>';list.appendChild(b);});
+ db.symbols.forEach(id=>{const x=score(id),b=document.createElement("button");b.type="button";b.className="stock"+(id===selected?" selected":"");b.dataset.action="select-stock";b.dataset.symbol=id;b.innerHTML='<strong>'+esc(id)+'</strong><span>'+(x.coverage?recommendation(x.total):"Needs data")+'</span><b>'+x.total.toFixed(1)+'</b><small>Confidence '+x.confidence+'% · '+x.coverage+'/5 factors</small>';list.appendChild(b);});
  const scored=db.symbols.map(id=>score(id)).filter(x=>x.coverage);$("averageScore").textContent=scored.length?(scored.reduce((a,x)=>a+x.total,0)/scored.length).toFixed(1):"—";
  const allEvidence=db.symbols.flatMap(id=>company(id).evidence),verified=allEvidence.filter(e=>String(e.status).startsWith("Verified")).length;$("evidenceCoverage").textContent=allEvidence.length?Math.round(verified/allEvidence.length*100)+"%":"0%";
  if(!selected||!db.symbols.includes(selected))selected=db.symbols[0]||null;
  $("selectedTitle").textContent=selected||"No company selected";
- if(selected){const x=score(),c=company();$("compositeScore").textContent=x.coverage?x.total.toFixed(1):"—";$("signal").textContent=x.coverage?recommendation(x.total):"Not rated";$("confidence").textContent=x.confidence+"%";$("factorCoverage").textContent=x.coverage+"/5";$("overviewConfidence").textContent=x.confidence+"%";$("factorScores").innerHTML=Object.entries(weights).map(([k,w])=>'<div class="factor"><div><b>'+k+'</b><span>'+(x.scores[k]??50).toFixed(1)+(x.available[k]?"":"*")+' · '+w*100+'%</span></div><div class="track"><i style="width:'+(x.scores[k]??50)+'%"></i></div></div>').join("");$("summary").textContent="8-quarter rows entered: "+c.quarters.filter(q=>q.q||q.revenue||q.pat).length+"/8. Evidence records: "+c.evidence.length+". Missing factors use a neutral placeholder and reduce confidence.";}
+ if(selected){const x=score(),c=company();$("compositeScore").textContent=x.total.toFixed(1);$("signal").textContent=x.coverage?recommendation(x.total):"Insufficient data";$("confidence").textContent=x.confidence+"%";$("factorCoverage").textContent=x.coverage+"/5";$("overviewConfidence").textContent=x.confidence+"%";$("factorScores").innerHTML=Object.entries(weights).map(([k,w])=>'<div class="factor"><div><b>'+k+'</b><span>'+(x.scores[k]??50).toFixed(1)+(x.available[k]?"":"*")+' · '+w*100+'%</span></div><div class="track"><i style="width:'+(x.scores[k]??50)+'%"></i></div></div>').join("");$("summary").textContent="8-quarter rows entered: "+c.quarters.filter(q=>q.q||q.revenue||q.pat).length+"/8. Evidence records: "+c.evidence.length+". Missing factors use a neutral placeholder and reduce confidence.";}
  else {$("compositeScore").textContent="—";$("signal").textContent="Not rated";$("confidence").textContent="0%";$("factorCoverage").textContent="0/5";}
  renderInputs();renderQuarters();renderEvidence();renderSourceLinks();
 }
@@ -92,7 +103,7 @@ document.addEventListener("click",e=>{
  if(act==="add-evidence"){const url=$("evidenceUrl").value.trim(),item=$("evidenceItem").value.trim();if(!url||!item){status("Enter both a source URL and a data item.","error");return;}try{new URL(url);}catch(_){status("Enter a valid full source URL beginning with https://","error");return;}company().evidence.push({url,item,status:$("evidenceStatus").value,date:$("evidenceDate").value,notes:$("evidenceNotes").value});["evidenceUrl","evidenceItem","evidenceDate","evidenceNotes"].forEach(id=>$(id).value="");persist();render();status("Evidence record saved.","success");return;}
  if(act==="delete-evidence"){company().evidence.splice(Number(b.dataset.index),1);persist();render();return;}
  if(act==="remove-stock"){const id=b.dataset.symbol;if(confirm("Remove "+id+" from the watchlist? Its saved research remains in this browser backup.")){db.symbols=db.symbols.filter(x=>x!==id);selected=db.symbols[0]||null;persist();render();}return;}
- if(act==="export"){const rows=[["Symbol","Score","Recommendation","Confidence","Growth","Value","Trend","Volume","Rating"]];db.symbols.forEach(id=>{const x=score(id);rows.push([id,x.coverage?x.total.toFixed(2):"",x.coverage?recommendation(x.total):"Insufficient inputs",x.confidence,...["Growth","Value","Trend","Volume","Rating"].map(k=>x.scores[k]??"")]);});download("v4-watchlist.csv",rows.map(r=>r.map(csvCell).join(",")).join("\n"),"text/csv");return;}
+ if(act==="export"){const rows=[["Symbol","Score","Recommendation","Confidence","Growth","Value","Trend","Volume","Rating"]];db.symbols.forEach(id=>{const x=score(id);rows.push([id,x.total.toFixed(2),x.coverage?recommendation(x.total):"Insufficient data",x.confidence,...["Growth","Value","Trend","Volume","Rating"].map(k=>x.scores[k]??"")]);});download("v4-watchlist.csv",rows.map(r=>r.map(csvCell).join(",")).join("\n"),"text/csv");return;}
  if(act==="backup"){download("v4-research-backup.json",JSON.stringify(db,null,2),"application/json");return;}
  if(act==="restore"){ $("restoreFile").click();return;}
  if(act==="reset"){if(confirm("Clear all V4 research saved in this browser and reload the starter list?")){localStorage.removeItem(KEY);db={symbols:DEFAULTS.map(cleanId),companies:{}};selected=db.symbols[0];persist();render();status("Browser research data reset. Starter list restored.","success");}return;}
