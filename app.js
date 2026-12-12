@@ -260,13 +260,25 @@ function yahooSymbol(id){
 }
 async function fetchYahooChart(symbol,host){
  var url="https://"+host+".finance.yahoo.com/v8/finance/chart/"+encodeURIComponent(symbol)+"?range=2y&interval=1d&events=div%2Csplits";
- var response;
- try{response=await fetch(url,{headers:{Accept:"application/json"},cache:"no-store"});}
- catch(e){throw new Error("Yahoo Finance could not be reached from this browser (often a CORS/network restriction). Try again or use the fallback research links and CSV import. "+e.message);}
- if(!response.ok)throw new Error("Yahoo Finance "+host+" returned HTTP "+response.status);
- var payload=await response.json(),result=payload&&payload.chart&&payload.chart.result&&payload.chart.result[0];
- if(!result){var msg=payload&&payload.chart&&payload.chart.error&&payload.chart.error.description;throw new Error(msg||"Yahoo Finance returned no chart data for "+symbol);}
- return result;
+ var routes=[
+  {name:"Yahoo CORS relay",url:"https://proxy.cors.dev/"+url},
+  {name:"Yahoo direct",url:url}
+ ],errors=[];
+ for(var i=0;i<routes.length;i++){
+  try{
+   var response=await fetch(routes[i].url,{method:"GET",credentials:"omit",cache:"no-store"});
+   if(!response.ok){
+    var relayError=response.headers.get("X-Cors-Error"),body="";
+    try{body=await response.text();}catch(ignore){}
+    throw new Error(routes[i].name+" HTTP "+response.status+(relayError?" ("+relayError+")":"")+(body?" — "+body.slice(0,180):""));
+   }
+   var payload=await response.json(),result=payload&&payload.chart&&payload.chart.result&&payload.chart.result[0];
+   if(result&&Array.isArray(result.timestamp)&&result.indicators)return result;
+   var msg=payload&&payload.chart&&payload.chart.error&&payload.chart.error.description;
+   throw new Error(msg||routes[i].name+" returned an invalid or empty chart response.");
+  }catch(e){errors.push(e.message||String(e));}
+ }
+ throw new Error("Yahoo "+symbol+" failed through both the CORS relay and direct connection. "+errors.join(" | "));
 }
 async function refreshOne(id){
  var symbol=yahooSymbol(id),result=null,lastError=null;
@@ -285,7 +297,7 @@ async function refreshOne(id){
  var c=company(id),map={};c.history.forEach(function(r){map[r.date]=r;});
  history.forEach(function(r){map[r.date]=Object.assign({},map[r.date]||{},r);});
  c.history=Object.keys(map).map(function(k){return map[k];}).sort(function(a,b){return a.date.localeCompare(b.date);}).slice(-1500);
- var adjusted=history.map(function(r,i){return {date:r.date,close:num(adj[timestamps.findIndex(function(ts){return new Date(ts*1000).toISOString().slice(0,10)===r.date;} )])};}).filter(function(r){return r.close!==null&&r.close>0;});
+ var adjusted=history.map(function(r){var ix=timestamps.findIndex(function(ts){return new Date(ts*1000).toISOString().slice(0,10)===r.date;});return {date:r.date,close:num(adj[ix])};}).filter(function(r){return r.close!==null&&r.close>0;});
  var adjustedReturn=null;
  if(adjusted.length>=63){var al=adjusted[adjusted.length-1],ao=adjusted[adjusted.length-63];if(ao.close)adjustedReturn=(al.close/ao.close-1)*100;}
  var latest=history[history.length-1],meta=result.meta||{};
