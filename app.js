@@ -72,7 +72,7 @@ function setMarketStatus(message,isError){$("marketStatus").textContent=message;
 var fieldDefs=[
  ["pe","Company P/E","number"],["sectorPe","Sector median P/E","number"],["evEbitda","EV / EBITDA","number"],["pb","Price / book","number"],["roe","ROE (%)","number"],["roce","ROCE (%)","number"],["operatingMargin","Operating margin (%)","number"],["de","Debt / equity","number"],["interestCover","Interest coverage","number"],["cashDebt","Cash / total debt","number"],["promoter","Promoter holding (%)","number"],["pledge","Promoter pledged (%)","number"],["cagr3","3-year CAGR (%)","number"],["cagr5","5-year CAGR (%)","number"],["cagr10","10-year CAGR (%)","number"],["expectedCagr","Expected CAGR (%)","number"],["marketReturn","Nifty 3-month return (%)","number"],["sectorReturn","Sector 3-month return (%)","number"],["rating","Long-term credit rating","select"],["outlook","Rating outlook","select"],["strategyScore","Management / strategy outlook (0–100)","number"]
 ];
-var marketDefs=[["stockReturn","Stock 3-month return (%)"],["marketReturn","Nifty 3-month return (%)"],["vol20","20-day average volume"],["vol6m","6-month average daily volume"],["delivery","Delivery (%)"]];
+var marketDefs=[["stockReturn","Stock 3-month return (%)"],["marketReturn","Nifty 3-month return (%)"],["sectorReturn","Sector 3-month return (%)"],["vol20","20-day average volume"],["vol6m","6-month average daily volume"],["delivery","Delivery (%)"]];
 var ratingOptions=["AAA","AA+","AA","AA-","A+","A","A-","BBB+","BBB","BBB-","BB","B","UNRATED"];
 var weights={Growth:25,Quality:15,Valuation:20,Balance:15,Momentum:15,Volume:10};
 function inputVal(k,id){var v=company(id).inputs[k];return num(v);}
