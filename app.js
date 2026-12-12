@@ -84,7 +84,7 @@ function quarterMetrics(id){
  var margins=q.filter(function(x){return x.margin!==null;}).map(function(x){return x.margin;});
  var patVals=q.filter(function(x){return x.pat!==null;}).map(function(x){return x.pat;});
  var rising=patVals.length>1?patVals.slice(0,-1).filter(function(v,j){return v>patVals[j+1];}).length/(patVals.length-1)*100:null;
- var cfoPat=null;var cfo=q.slice(0,4).reduce(function(a,x){return a+(x.cfo||0);},0),pat=q.slice(0,4).reduce(function(a,x){return a+(x.pat||0);},0);if(q.slice(0,4).some(function(x){return x.cfo!==null;})&&pat!==0)cfoPat=cfo/pat;
+ var cfoPat=null;var q4=q.slice(0,4),cfo=q4.reduce(function(a,x){return a+(x.cfo||0);},0),pat=q4.reduce(function(a,x){return a+(x.pat||0);},0);if(q4.length===4&&q4.every(function(x){return x.cfo!==null&&x.pat!==null;})&&pat!==0)cfoPat=cfo/pat;
  return {revYoY:revYoY,patYoY:patYoY,epsYoY:epsYoY,revSeq:revSeq,patSeq:patSeq,rising:rising,marginChange:margins.length>=2?margins[0]-margins[margins.length-1]:null,cfoPat:cfoPat,quarters:q};
 }
 function marketMetrics(id){
@@ -111,7 +111,7 @@ function calculate(id){
  available.Growth=growthParts.length>=2;
  if(available.Growth){scores.Growth=clamp(50+(rev||0)*.65+(pat||0)*.35+((q.rising===null?50:q.rising)-50)*.35+(q.marginChange||0)*2);details.Growth="Revenue/PAT growth, consistency and margin trend";}
  var roe=inputVal("roe",id),roce=inputVal("roce",id),margin=inputVal("operatingMargin",id),strat=inputVal("strategyScore",id),rating=ratingScore(i.rating,i.outlook||"Stable");
- var qualityParts=[];if(roe!==null)qualityParts.push(clamp(50+(roe-12)*1.5));if(roce!==null)qualityParts.push(clamp(50+(roce-15)*1.3));if(margin!==null)qualityParts.push(clamp(50+(margin-15)*1.8));if(strat!==null)qualityParts.push(clamp(strat));if(rating!==null)qualityParts.push(rating);
+ var qualityParts=[];if(roe!==null)qualityParts.push(clamp(50+(roe-12)*1.5));if(roce!==null)qualityParts.push(clamp(50+(roce-15)*1.3));if(margin!==null)qualityParts.push(clamp(50+(margin-15)*1.8));if(strat!==null)qualityParts.push(clamp(strat));if(rating!==null)qualityParts.push(rating);var promoter=inputVal("promoter",id),pledge=inputVal("pledge",id);if(promoter!==null)qualityParts.push(clamp(50+(promoter-40)*.55));if(pledge!==null)qualityParts.push(clamp(100-pledge*2.2));
  available.Quality=qualityParts.length>=2;
  if(available.Quality){scores.Quality=qualityParts.reduce(function(a,b){return a+b;},0)/qualityParts.length;details.Quality="ROE, ROCE, margins, rating and management outlook";}
  var pe=inputVal("pe",id),sectorPe=inputVal("sectorPe",id),ev=inputVal("evEbitda",id),pb=inputVal("pb",id),valParts=[];
@@ -222,7 +222,7 @@ function importMarketFiles(files){
  var changed=0,rowsAdded=0,problems=[];
  files.forEach(function(file){
   var rows=csvParse(file.text),head=-1,ix={};
-  for(var i=0;i<Math.min(rows.length,25);i++){var h=rows[i].map(function(x){return String(x).trim().toUpperCase().replace(/[^A-Z0-9]/g,"");});var si=headerIndex(h,["SYMBOL","CHSYMBOL","TCKRSYMB","SCNAME","SECURITY"]);var ci=headerIndex(h,["CLOSE","CLOSEPRICE","CLSPRIC","CLOSEPRIC"]);if(si>=0&&ci>=0){head=i;ix={symbol:si,close:ci,date:headerIndex(h,["TIMESTAMP","DATE","TRADDT","DATE1"]),series:headerIndex(h,["SERIES","SCTYSRS"]),volume:headerIndex(h,["TTLTRDQNTY","TOTTRDQTY","TOTALTRADEDQUANTITY","VOLUME","TTLTRADGVOL"]),delivery:headerIndex(h,["DELIVPER","DELIVERABLEPERCENTAGE","DELIVERY"]),delQty:headerIndex(h,["DELIVQTY","DELIVERABLEQTY","DELIVERYQUANTITY"])};break;}}
+  for(var i=0;i<Math.min(rows.length,25);i++){var h=rows[i].map(function(x){return String(x).trim().toUpperCase().replace(/[^A-Z0-9]/g,"");});var si=headerIndex(h,["SYMBOL","CHSYMBOL","TCKRSYMB","SCNAME","SECURITY","SCCODE","SCODE"]);var ci=headerIndex(h,["CLOSE","CLOSEPRICE","CLSPRIC","CLOSEPRIC"]);if(si>=0&&ci>=0){head=i;ix={symbol:si,close:ci,date:headerIndex(h,["TIMESTAMP","DATE","TRADDT","DATE1"]),series:headerIndex(h,["SERIES","SCTYSRS"]),volume:headerIndex(h,["TTLTRDQNTY","TOTTRDQTY","TOTALTRADEDQUANTITY","VOLUME","TTLTRADGVOL","NOOFSHRS"]),delivery:headerIndex(h,["DELIVPER","DELIVERABLEPERCENTAGE","DELIVERY"]),delQty:headerIndex(h,["DELIVQTY","DELIVERABLEQTY","DELIVERYQUANTITY"])};break;}}
   if(head<0){problems.push(file.name+": header not recognised");return;}
   var bySymbol={};rows.slice(head+1).forEach(function(r){
    var raw=String(r[ix.symbol]||"").trim().toUpperCase(),id=cleanSymbol(raw);if(!id||db.symbols.indexOf(id)<0)return;
@@ -284,7 +284,7 @@ async function refreshSymbols(ids){
  for(var i=0;i<ids.length;i++){
   try{var r=await refreshOne(ids[i],key);done++;db.meta={provider:"TejHQ EOD",refreshedAt:new Date().toISOString()};save();render();setMarketStatus("Updated "+r.symbol+" — "+r.rows+" rows, latest "+r.date+". ("+done+"/"+ids.length+")");}
   catch(e){failed.push(ids[i]+": "+e.message);setMarketStatus("Refresh issue: "+failed[failed.length-1],true);}
-  if(i<ids.length-1)await new Promise(function(resolve){setTimeout(resolve,key?350:2200);});
+  if(i<ids.length-1)await new Promise(function(resolve){setTimeout(resolve,key?1200:2200);});
  }
  db.meta={provider:"TejHQ EOD",refreshedAt:new Date().toISOString(),success:done,failed:failed.length};save();render();
  if(done){setMarketStatus("Refresh finished: "+done+" updated, "+failed.length+" failed."+(failed.length?" First issue: "+failed[0]:""),failed.length>0);notify("Market refresh complete: "+done+" updated; "+failed.length+" failed.",failed.length>0);}
