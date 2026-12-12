@@ -9,17 +9,24 @@ const blank=()=>({inputs:{},quarters:Array.from({length:8},()=>({q:"",revenue:""
 const cleanId=v=>{let s=String(v??"").trim().toUpperCase().replace(/^["'`]+|["'`]+$/g,"").trim();if(!s)return"";if(s.endsWith(".NS"))s="NSE:"+s.slice(0,-3);else if(s.endsWith(".BO"))s="BSE:"+s.slice(0,-3);if(!/^(NSE|BSE):/.test(s))s=/^\d+$/.test(s)?"BSE:"+s:"NSE:"+s;s=s.replace(/^(NSE|BSE):\s*/,"$1:").replace(/\s+/g,"");return /^(NSE|BSE):[A-Z0-9&._-]{1,30}$/.test(s)?s:"";};
 const ignored=new Set(["SYMBOL","SYMBOLS","SCRIP","SCRIP CODE","COMPANY","COMPANY NAME","NAME","NSE","BSE","EXCHANGE","CODE","STOCK","TICKER","SYMBOL NAME","SCRIP NAME"]);
 function parseSymbols(raw){
+ const lines=String(raw??"").replace(/\r\n?/g,"\n").split("\n");
+ const first=(lines.find(x=>x.trim())||"").replace(/[|,;\t]/g," ").trim();
+ const firstCell=first.split(/\s+/)[0].toUpperCase();
+ const hasHeader=["SYMBOL","SYMBOLS","SCRIP","TICKER","STOCK"].includes(firstCell);
  const out=[];
- String(raw??"").replace(/\r/g,"\n").split("\n").forEach(line=>{
-   let row=line.trim();if(!row)return;
-   if(/^\s*\|?\s*:?-{2,}/.test(row))return;
-   if(row.includes("|"))row=row.replace(/^\s*\|/,"").replace(/\|\s*$/,"").replace(/\|/g,",");
-   row.split(/[;,\t,]+/).forEach(cell=>{
-     let v=cell.trim().replace(/^\s*(?:[-*•]+\s*)?(?:\d+[.)\-:]\s*)?/,"").trim();
-     v=v.replace(/^\[([^\]]+)\]\([^)]*\)$/,"$1").replace(/\s+(NSE|BSE)$/i,"").trim();
-     if(!v||ignored.has(v.toUpperCase())||/^:?-{2,}:?$/.test(v))return;
-     const id=cleanId(v);if(id)out.push(id);
-   });
+ lines.forEach((line,index)=>{
+  let row=line.trim();if(!row)return;
+  if(/^\s*\|?\s*:?-{2,}/.test(row))return;
+  const pipe=row.includes("|");
+  if(pipe)row=row.replace(/^\s*\|/,"").replace(/\|\s*$/,"");
+  let cells=pipe?row.split("|"):row.split(/[;,\t,]+/);
+  if(hasHeader&&index>0)cells=cells.slice(0,1);
+  cells.forEach(cell=>{
+   let v=cell.trim().replace(/^\s*(?:[-*•]+\s*)?(?:\d+[.)\-:]\s*)?/,"").trim();
+   v=v.replace(/^\[([^\]]+)\]\([^)]*\)$/,"$1").replace(/\s+(NSE|BSE)$/i,"").trim();
+   if(!v||ignored.has(v.toUpperCase())||/^:?-{2,}:?$/.test(v))return;
+   const id=cleanId(v);if(id)out.push(id);
+  });
  });
  return [...new Set(out)];
 }
@@ -63,7 +70,7 @@ function render(){
  const allEvidence=db.symbols.flatMap(id=>company(id).evidence),verified=allEvidence.filter(e=>String(e.status).startsWith("Verified")).length;$("evidenceCoverage").textContent=allEvidence.length?Math.round(verified/allEvidence.length*100)+"%":"0%";
  if(!selected||!db.symbols.includes(selected))selected=db.symbols[0]||null;
  $("selectedTitle").textContent=selected||"No company selected";
- if(selected){const x=score(),c=company();$("compositeScore").textContent=x.coverage?x.total.toFixed(1):"—";$("signal").textContent=x.coverage?recommendation(x.total):"Not rated";$("confidence").textContent=x.confidence+"%";$("factorCoverage").textContent=x.coverage+"/5";$("factorScores").innerHTML=Object.entries(weights).map(([k,w])=>'<div class="factor"><div><b>'+k+'</b><span>'+(x.scores[k]??50).toFixed(1)+(x.available[k]?"":"*")+' · '+w*100+'%</span></div><div class="track"><i style="width:'+(x.scores[k]??50)+'%"></i></div></div>').join("");$("summary").textContent="8-quarter rows entered: "+c.quarters.filter(q=>q.q||q.revenue||q.pat).length+"/8. Evidence records: "+c.evidence.length+". Missing factors use a neutral placeholder and reduce confidence.";}
+ if(selected){const x=score(),c=company();$("compositeScore").textContent=x.coverage?x.total.toFixed(1):"—";$("signal").textContent=x.coverage?recommendation(x.total):"Not rated";$("confidence").textContent=x.confidence+"%";$("factorCoverage").textContent=x.coverage+"/5";$("overviewConfidence").textContent=x.confidence+"%";$("factorScores").innerHTML=Object.entries(weights).map(([k,w])=>'<div class="factor"><div><b>'+k+'</b><span>'+(x.scores[k]??50).toFixed(1)+(x.available[k]?"":"*")+' · '+w*100+'%</span></div><div class="track"><i style="width:'+(x.scores[k]??50)+'%"></i></div></div>').join("");$("summary").textContent="8-quarter rows entered: "+c.quarters.filter(q=>q.q||q.revenue||q.pat).length+"/8. Evidence records: "+c.evidence.length+". Missing factors use a neutral placeholder and reduce confidence.";}
  else {$("compositeScore").textContent="—";$("signal").textContent="Not rated";$("confidence").textContent="0%";$("factorCoverage").textContent="0/5";}
  renderInputs();renderQuarters();renderEvidence();renderSourceLinks();
 }
