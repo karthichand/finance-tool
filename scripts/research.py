@@ -124,6 +124,16 @@ def main():
     except Exception as e: print("Market benchmark unavailable:",e)
     if market.get("marketReturn") is not None:
         for item in results.values(): item["inputs"]["marketReturn"]=market["marketReturn"]
+    sector_data={}
+    for sector,index_symbol in set((sector,index_symbol) for sector,index_symbol in SECTOR_INDEX.items()):
+        try:
+            bm=hist_metrics(yf.Ticker(index_symbol))
+            if bm.get("stockReturn") is not None: sector_data[index_symbol]=bm["stockReturn"]
+        except Exception as e: print("Sector benchmark unavailable",index_symbol,str(e)[:100])
+    for item in results.values():
+        index_symbol=SECTOR_INDEX.get(item.get("sector",""))
+        if index_symbol and index_symbol in sector_data:
+            item["inputs"]["sectorReturn"]=sector_data[index_symbol]
     payload={"schemaVersion":1,"generatedAt":datetime.now(timezone.utc).isoformat(),
       "provider":"Yahoo Finance unofficial secondary feed","marketBenchmark":"NIFTYBEES.NS",
       "market":market,"symbolCount":len(SYMBOLS),"companies":results,
