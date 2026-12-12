@@ -1,4 +1,4 @@
-/* V4 Indian Equity Research Platform — rebuilt V5, dependency-free */
+/* V6 Indian Equity Research Platform — Yahoo-first, dependency-free */
 (function(){
 "use strict";
 var DB_KEY="v4_equity_db";
@@ -336,14 +336,14 @@ function init(){
  $("evidenceList").addEventListener("click",function(e){var b=e.target.closest("[data-delete-evidence]");if(!b)return;company().evidence.splice(Number(b.dataset.deleteEvidence),1);save();renderSelected();notify("Evidence record removed.");});
  $("connectionState").textContent="Yahoo Finance · public chart data";
  bind("refreshOneBtn","click",function(){if(!selected){notify("Select a share first.",true);return;}refreshSymbols([selected]);});
- bind("refreshAllBtn","click",function(){if(!db.symbols.length){notify("Watchlist is empty.",true);return;}if(confirm("Refresh "+db.symbols.length+" symbols from TejHQ EOD? This can take several minutes on keyless mode."))refreshSymbols(db.symbols.slice());});
+ bind("refreshAllBtn","click",function(){if(!db.symbols.length){notify("Watchlist is empty.",true);return;}if(confirm("Refresh "+db.symbols.length+" symbols from Yahoo Finance? This may take several minutes."))refreshSymbols(db.symbols.slice());});
  bind("exportBtn","click",exportScores);bind("backupBtn","click",backup);bind("backupBottomBtn","click",backup);
  bind("restoreBtn","click",function(){$("restoreFile").click();});
  bind("restoreFile","change",async function(e){var f=e.target.files[0];if(!f)return;try{var d=JSON.parse(await f.text());if(!Array.isArray(d.symbols)||!d.companies)throw new Error("Not a V4 research backup.");db=d;db.symbols=Array.from(new Set(db.symbols.map(cleanSymbol).filter(Boolean)));db.schemaVersion=5;selected=db.symbols[0]||null;save();render();notify("Backup restored.");}catch(err){notify("Restore failed: "+err.message,true);}e.target.value="";});
  bind("resetBtn","click",function(){if(confirm("Delete all V4 local research and restore the starter watchlist? Download a backup first if needed.")){localStorage.removeItem(DB_KEY);db={schemaVersion:5,symbols:DEFAULTS.map(cleanSymbol),companies:{},meta:{}};selected=db.symbols[0];save();render();notify("Local data reset; starter watchlist restored.");}});
  window.addEventListener("error",function(e){notify("Application error: "+(e.message||"unknown JavaScript error"),true);});
  window.addEventListener("unhandledrejection",function(e){notify("Application error: "+(e.reason&&e.reason.message||String(e.reason)),true);});
- $("connectionState").textContent=apiKey()?"Key active · session only":"Not connected";
+ $("connectionState").textContent="Yahoo Finance · public chart data";
  render();setTab("dashboard");
  if(!selfTest())notify("Watchlist parser self-test failed. Please report this.",true);else notify("V6 Yahoo-first research workspace loaded. Watchlist and scoring engine ready.");
 }
